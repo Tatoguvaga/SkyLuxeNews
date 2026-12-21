@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyLuxe News | La aviación desde todos los ángulos</title>
+<meta name="description" content="Descubre cómo funciona la aviación. Historias sobre aeronaves, mecánica, control aéreo y viajes.">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(92%,1220px);color:#101d2e;font:16px Arial,sans-serif;background:#fff}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button,input{font:inherit;background:none;border:0;padding:0}
+header,nav,header a,header button,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:98px}
+svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+header a{font:bold clamp(28px,4vw,54px) Georgia;letter-spacing:-.06em;gap:0}
+b,small,a:hover,button:hover,.active{color:#c53222}
+header a svg{width:1.15em;margin-right:.16em;fill:#c53222;stroke:none}
+header button,nav,button,footer{font:bold 14px Arial}
+nav{border-block:2px solid;justify-content:center;gap:4vw;overflow:auto;white-space:nowrap}
+nav a{padding:15px 0}
+.active{box-shadow:inset 0 -3px}
+main{margin:30px 0 64px}
+section{display:grid;grid-template-columns:2fr 1fr;gap:32px}
+img{display:block;width:100%;object-fit:cover;background:#dae1eb;aspect-ratio:1.65}
+.hero{position:relative;background:#142236;color:white;min-height:490px;display:flex;align-items:end}
+.hero img,.hero:before{position:absolute;inset:0;height:100%}
+.hero:before{content:'';background:linear-gradient(transparent 25%,#051020f7);z-index:1}
+.hero div{position:relative;z-index:2;padding:5%}
+.hero small{background:#cb3825;color:white;padding:6px 9px}
+.hero:hover{color:white;text-decoration:underline}
+h1,h2,h3{font:bold 30px/1.09 Georgia;margin:10px 0;letter-spacing:-.03em}
+h1{font-size:clamp(34px,3.8vw,56px);margin:18px 0 10px}
+h2{border-top:3px solid;padding:15px 0 8px;margin:0}
+h2:before{content:'';display:inline-block;background:#c53222;width:6px;height:.8em;margin-right:12px}
+h3{font-size:25px}
+small{font:bold 11px Arial;letter-spacing:1.3px;text-transform:uppercase}
+aside a{display:grid;grid-template-columns:1fr 30%;gap:14px;align-items:center;padding:17px 0;border-top:1px solid #ccd1d6}
+aside img{aspect-ratio:1.19}
+aside h3{font-size:clamp(18px,1.55vw,23px);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.grid img{margin-bottom:15px}
+section+h2{margin-top:42px}
+p{line-height:1.5;margin:0}
+article{max-width:780px;margin:auto}
+article p{font:21px/1.65 Georgia;margin:20px auto}
+article a,.line button{color:#b72c1b;text-decoration:underline}
+.line{margin-bottom:32px}
+input{width:100%;padding:16px;border:1px solid;margin-bottom:22px}
+footer{padding:24px 0;border-top:2px solid}
+@media(max-width:900px){
+section{grid-template-columns:1fr}
+nav{justify-content:start}
+.grid{grid-template-columns:repeat(2,1fr)}
+aside img{height:90px}
+}
+@media(max-width:600px){
+header{height:72px}header span{display:none}
+.grid{grid-template-columns:1fr}
+.hero{min-height:410px}
+.hero img{object-position:center}
+main{margin-top:16px}
+nav{gap:23px}
+footer{font-size:12px}
+}
+</style>
+<header>
+<button aria-label="Buscar" onclick="location.hash='buscar'"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Buscar</span></button>
+<a href="#"><svg viewBox="0 0 56 48"><path d="M1 34L43 7Q56 2 52 10L35 23 25 46 19 47 23 29 10 35 3 31 0 24 5 23 11 27 24 18 5 10 12 7 34 12Z"/></svg>SkyLuxe&nbsp;<b>News</b></a>
+<button aria-label="Guardados" onclick="location.hash='guardados'"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L12 16 5 21Z"/></svg><span>Guardados</span></button>
+</header>
+<nav></nav>
+<main></main>
+<footer><a href="#">SkyLuxe News ↑</a> La aviación desde todos los ángulos</footer>
+<script>
+const stories=[
+['aterrizaje','Operaciones',4,'¿Por qué los aviones aterrizan contra el viento?','La clave está en la diferencia entre la velocidad que siente el ala y la que marcan las ruedas.',
+'Imagina un avión que se aproxima a 140 nudos respecto al aire. Si el viento sopla de frente a 20 nudos y despreciamos el efecto de la altitud y la temperatura, el avión avanza sobre el suelo a unos 120 nudos. El ala sigue recibiendo el flujo que necesita para volar.',
+'¿Qué cambia al tocar tierra?',
+'Con menos velocidad sobre el suelo hay menos energía que disipar durante la frenada. Como la energía cinética depende del cuadrado de la velocidad, una pequeña reducción puede marcar una diferencia importante.',
+'El viento también puede llegar de lado. En ese caso solo una parte ayuda a reducir la velocidad sobre el suelo. La elección de pista tiene en cuenta además su longitud, el estado del pavimento, los obstáculos y los procedimientos disponibles. Por eso la pista en uso puede cambiar varias veces al día.'],
+['winglets','Mecánica',3,'¿Para qué sirven las puntas dobladas de las alas?','Esas pequeñas superficies ayudan a reducir la resistencia al avance.',
+'En vuelo, la presión suele ser mayor debajo del ala que encima. Cerca del extremo, el aire tiende a rodear la punta. La estela que deja el avión incluye dos grandes remolinos que se conocen como vórtices de punta de ala.',
+'Un compromiso de diseño',
+'Los winglets modifican la distribución de la sustentación y pueden reducir la resistencia inducida. Eso permite gastar menos combustible en determinadas condiciones. También añaden peso y esfuerzos a la estructura.',
+'¿Por qué algunos aviones tienen puntas largas y casi planas? Si hay espacio en los aeropuertos, aumentar la envergadura puede ser una buena alternativa. Cuando el tamaño de la puerta de embarque impone un límite, doblar la punta hacia arriba resulta especialmente útil.'],
+['torre','Control aéreo',7,'¿Quién guía al avión desde la puerta hasta la pista?','En un gran aeropuerto pueden intervenir varios equipos antes del despegue.',
+'En la plataforma, el personal de tierra coordina la salida del puesto de estacionamiento. Un vehículo puede empujar al avión hacia atrás mientras un técnico mantiene comunicación con la cabina.',
+'El relevo en la frecuencia',
+'En muchos aeropuertos, el controlador de rodadura organiza los movimientos por las calles de rodaje. La tripulación recibe una ruta y la contrasta con su plano del aeropuerto. Puede tener que detenerse en un punto de espera aunque la pista parezca libre.',
+'La torre coordina las entradas en pista, los despegues y los aterrizajes. En aeropuertos pequeños una misma persona puede asumir varias funciones. Escuchar un cambio de frecuencia suele ser la primera pista de que empieza una nueva etapa del viaje.'],
+['ventanas','Curiosidades',2,'El pequeño agujero de la ventanilla tiene una misión','Un detalle diminuto ayuda a gestionar la diferencia de presión.',
+'En muchos aviones comerciales la ventanilla que ves desde el asiento tiene varias capas. La más cercana protege las demás de arañazos. Más allá hay dos paneles que cumplen funciones estructurales.',
+'¿Por qué dejar pasar aire?',
+'Un orificio en el panel intermedio permite que la presión del espacio entre los paneles se iguale poco a poco con la de la cabina. Así, en condiciones normales, el panel exterior soporta prácticamente toda la diferencia de presión con el ambiente.',
+'El panel intermedio sirve de respaldo si el exterior falla. El tamaño reducido del orificio limita el caudal de aire que puede escapar en esa situación.'],
+['estelas','Curiosidades',1,'¿Por qué algunas estelas duran horas?','La humedad del aire decide cuánto tiempo queda dibujada una ruta en el cielo.',
+'Los motores producen vapor de agua al quemar combustible. A gran altitud los gases se mezclan con aire muy frío y pueden formarse gotitas que rápidamente se congelan. La línea blanca que vemos está compuesta por cristales de hielo.',
+'Dos aviones, dos cielos',
+'En aire seco los cristales pasan directamente de hielo a vapor. En una capa con suficiente humedad pueden crecer y el viento dispersa la estela hasta convertirla en una nube extensa.',
+'Dos aviones que parecen volar juntos desde tierra pueden estar separados por cientos de metros en vertical. Basta esa diferencia para que uno deje una línea persistente y el otro desaparezca sin dejar rastro.'],
+['motores','Aeronaves',10,'Dos motores para cruzar el Atlántico','El papel de los aeropuertos alternativos en un vuelo de largo recorrido.',
+'En un mapa del Atlántico norte, aeropuertos de Islandia, Groenlandia o Canadá pueden resultar importantes incluso para un vuelo que conecta dos grandes capitales lejos de ellos.',
+'Una ruta medida en minutos',
+'Las autorizaciones ETOPS permiten planificar determinados vuelos bimotores a grandes distancias de aeródromos adecuados. Uno de los parámetros clave es el tiempo de desvío calculado a una velocidad aprobada con un motor inoperativo en condiciones de referencia.',
+'La autorización depende tanto del avión como del operador y su mantenimiento. Antes de salir, la planificación también considera el tiempo previsto en los alternativos y el combustible para posibles desvíos. Un cambio de previsión puede modificar la ruta aunque el cielo esté despejado en el destino.'],
+['reloj','Viajes',6,'Por qué la hora del billete no es la del despegue','El viaje que figura en tu reserva empieza antes de llegar a la pista.',
+'El horario comercial suele medir el tiempo entre la salida del puesto de estacionamiento y la llegada al puesto de destino. Ese intervalo se conoce como tiempo de bloque.',
+'Los minutos que se pasan en tierra',
+'El rodaje hasta la pista puede durar unos minutos o incluir una larga cola. Tras el aterrizaje, también hay que recorrer las calles de rodaje y a veces esperar a que se libere una puerta.',
+'Por eso un vuelo que despega veinte minutos después de la hora impresa en el billete puede llegar puntual. Para comparar la duración de dos vuelos entre países, recuerda además que los horarios suelen expresarse en la hora local de cada aeropuerto.']
+]
+const photos=[null,'1436491865332-7a61a109cc05','1540339832862-474599807836','1517479149777-5f3b1511d5ad','1556388158-158ea5ccacbd','1473445730015-841f29a9490b','1530521954074-e64f6810b32d','1569154941061-e231b4725ef1','1540962351504-03099e0a754b','1504198453319-5ce911bafcde','1529074963764-98f45c47344b',]
+const main=document.querySelector('main'),nav=document.querySelector('nav')
+const sections=['Portada','Aeronaves','Mecánica','Control aéreo','Operaciones','Curiosidades','Viajes']
+const photo=s=>'<img alt="" src="https://images.unsplash.com/photo-'+photos[s[2]]+'?w=1200&q=80">'
+const label=s=>'<small>'+s[1]+'</small>'
+const card=s=>'<a href="#'+s[0]+'">'+photo(s)+label(s)+'<h3>'+s[3]+'</h3></a>'
+const grid=list=>'<div class="grid">'+list.map(card).join('')+'</div>'
+const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+let saved=[]
+try{saved=JSON.parse(localStorage.skyNews||'[]')}catch{}
+function render(){
+ const id=location.hash.slice(1), s=stories.find(x=>x[0]===id)
+ const section=sections.find(x=>encodeURIComponent(x)===id)
+ nav.innerHTML=sections.map((x,i)=>'<a class="'+((s?.[1]||section||(!id?'Portada':''))===x?'active':'')+'" href="#'+(i?encodeURIComponent(x):'')+'">'+x+'</a>').join('')
+ if(s){
+ main.innerHTML='<article><div class="line"><a href="#">← Portada</a><button></button></div>'+label(s)+'<h1>'+s[3]+'</h1><p>'+s[4]+'</p>'+photo(s)+s.slice(5).map((t,i)=>i===1?'<h2>'+t+'</h2>':'<p>'+t+'</p>').join('')+'</article><h2>Sigue leyendo</h2>'+grid(stories.filter(x=>x!==s).slice(0,3))
+ const btn=main.querySelector('button')
+ const update=()=>btn.textContent=saved.includes(id)?'Quitar de guardados':'Guardar artículo'
+ update()
+ btn.onclick=()=>{
+ saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id]
+ update()
+ try{localStorage.skyNews=JSON.stringify(saved)}catch{btn.textContent+=' (solo esta sesión)'}
+ }
+ }else if(id==='buscar'){
+ main.innerHTML='<h2>Buscar artículos</h2><input aria-label="Buscar artículos" placeholder="Prueba con motores, pista o viento…" type="search"><div></div>'
+ const input=main.querySelector('input')
+ input.oninput=()=>{
+ const list=stories.filter(x=>clean(x.join(' ')).includes(clean(input.value.trim())))
+ main.lastElementChild.innerHTML=list.length?grid(list):'No encontramos artículos. Prueba con otra palabra.'
+ }
+ input.oninput();input.focus()
+ }else if(id==='guardados'||section&&section!=='Portada'){
+ const list=stories.filter(x=>section?x[1]===section:saved.includes(x[0]))
+ main.innerHTML='<h2>'+(section||'Guardados en este navegador')+'</h2>'+(list.length?grid(list):'Pulsa «Guardar artículo» durante la lectura para encontrarlo aquí.')
+ }else{
+ const first=stories[0]
+ main.innerHTML='<section><a class="hero" href="#aterrizaje">'+photo(first)+'<div>'+label(first)+'<h1>'+first[3]+'</h1><p>'+first[4]+'</p></div></a><aside><h2>En esta edición</h2>'+stories.slice(1,5).map(x=>'<a href="#'+x[0]+'"><div>'+label(x)+'<h3>'+x[3]+'</h3></div>'+photo(x)+'</a>').join('')+'</aside></section><h2>Explora la aviación</h2>'+grid([stories[5],stories[6],stories[1]])
+ }
+ document.title=(s?.[3]||section||id||'La aviación desde todos los ángulos')+' | SkyLuxe News'
+ window.scrollTo(0,0)
+}
+window.onhashchange=render
+render()
+</script>
+</html>
