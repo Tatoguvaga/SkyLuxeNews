@@ -2,21 +2,25 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SkyLuxe News | La aviación desde todos los ángulos</title>
+<title>SkyLuxe Airway | La aviación desde todos los ángulos</title>
 <meta name="description" content="Descubre cómo funciona la aviación. Historias sobre aeronaves, mecánica, control aéreo y viajes.">
 <style>
 *{box-sizing:border-box}
-body{margin:auto;width:min(92%,1220px);color:#101d2e;font:16px Arial,sans-serif;background:#fff}
+body{margin:auto;width:min(92%,1220px);color:#f4f8ff;font:16px Arial,sans-serif;background:linear-gradient(#103966,#081d37 620px) #081d37;color-scheme:dark}
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 button,input{font:inherit;background:none;border:0;padding:0}
 header,nav,header a,header button,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header{height:98px}
+header{height:134px;display:grid;grid-template-columns:1fr auto 1fr}
+header button:last-child{justify-self:end}
+header button:first-child{justify-self:start}
 svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8}
-header a{font:bold clamp(28px,4vw,54px) Georgia;letter-spacing:-.06em;gap:0}
-b,small,a:hover,button:hover,.active{color:#c53222}
-header a svg{width:1.15em;margin-right:.16em;fill:#c53222;stroke:none}
+header a{flex-direction:column;color:#ffca75}
+strong{display:flex;align-items:center;font:italic 900 clamp(19px,5vw,52px) Arial;letter-spacing:.025em;text-transform:uppercase}
+header a svg{width:1.3em;margin-right:.22em;fill:#f4bd63;stroke:none}
+em{font:clamp(11px,2vw,17px) Georgia;letter-spacing:.04em;color:#eef6ff}
+small,a:hover,button:hover,.active{color:#ffca75}
 header button,nav,button,footer{font:bold 14px Arial}
-nav{border-block:2px solid;justify-content:center;gap:4vw;overflow:auto;white-space:nowrap}
+nav{border-block:1px solid #ffffff50;justify-content:center;gap:4vw;overflow:auto;white-space:nowrap}
 nav a{padding:15px 0}
 .active{box-shadow:inset 0 -3px}
 main{margin:30px 0 64px}
@@ -26,15 +30,15 @@ img{display:block;width:100%;object-fit:cover;background:#dae1eb;aspect-ratio:1.
 .hero img,.hero:before{position:absolute;inset:0;height:100%}
 .hero:before{content:'';background:linear-gradient(transparent 25%,#051020f7);z-index:1}
 .hero div{position:relative;z-index:2;padding:5%}
-.hero small{background:#cb3825;color:white;padding:6px 9px}
+.hero small{background:#ffca75;color:#081d37;padding:6px 9px}
 .hero:hover{color:white;text-decoration:underline}
 h1,h2,h3{font:bold 30px/1.09 Georgia;margin:10px 0;letter-spacing:-.03em}
 h1{font-size:clamp(34px,3.8vw,56px);margin:18px 0 10px}
 h2{border-top:3px solid;padding:15px 0 8px;margin:0}
-h2:before{content:'';display:inline-block;background:#c53222;width:6px;height:.8em;margin-right:12px}
+h2:before{content:'';display:inline-block;background:#ffca75;width:6px;height:.8em;margin-right:12px}
 h3{font-size:25px}
 small{font:bold 11px Arial;letter-spacing:1.3px;text-transform:uppercase}
-aside a{display:grid;grid-template-columns:1fr 30%;gap:14px;align-items:center;padding:17px 0;border-top:1px solid #ccd1d6}
+aside a{display:grid;grid-template-columns:1fr 30%;gap:14px;align-items:center;padding:17px 0;border-top:1px solid #ffffff40}
 aside img{aspect-ratio:1.19}
 aside h3{font-size:clamp(18px,1.55vw,23px);margin:6px 0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
@@ -43,9 +47,10 @@ section+h2{margin-top:42px}
 p{line-height:1.5;margin:0}
 article{max-width:780px;margin:auto}
 article p{font:21px/1.65 Georgia;margin:20px auto}
-article a,.line button{color:#b72c1b;text-decoration:underline}
+article a,.line button{color:#ffca75;text-decoration:underline}
 .line{margin-bottom:32px}
-input{width:100%;padding:16px;border:1px solid;margin-bottom:22px}
+input::placeholder{color:#c6daec}
+input{color:inherit;width:100%;padding:16px;border:1px solid;margin-bottom:22px}
 footer{padding:24px 0;border-top:2px solid}
 @media(max-width:900px){
 section{grid-template-columns:1fr}
@@ -54,7 +59,7 @@ nav{justify-content:start}
 aside img{height:90px}
 }
 @media(max-width:600px){
-header{height:72px}header span{display:none}
+header{height:95px;gap:4px}header span{display:none}
 .grid{grid-template-columns:1fr}
 .hero{min-height:410px}
 .hero img{object-position:center}
@@ -65,12 +70,12 @@ footer{font-size:12px}
 </style>
 <header>
 <button aria-label="Buscar" onclick="location.hash='buscar'"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Buscar</span></button>
-<a href="#"><svg viewBox="0 0 56 48"><path d="M1 34L43 7Q56 2 52 10L35 23 25 46 19 47 23 29 10 35 3 31 0 24 5 23 11 27 24 18 5 10 12 7 34 12Z"/></svg>SkyLuxe&nbsp;<b>News</b></a>
+<a href="#"><strong><svg viewBox="0 0 64 42"><path d="M1 15h28L61 1 36 23H14zm13 11h20l-7 6H21zm15 9L62 8 38 41z"/></svg>SkyLuxe Airway</strong><em>La aviación desde todos los ángulos</em></a>
 <button aria-label="Guardados" onclick="location.hash='guardados'"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L12 16 5 21Z"/></svg><span>Guardados</span></button>
 </header>
 <nav></nav>
 <main></main>
-<footer><a href="#">SkyLuxe News ↑</a> La aviación desde todos los ángulos</footer>
+<footer><a href="#">SkyLuxe Airway ↑</a> La aviación desde todos los ángulos</footer>
 <script>
 const stories=[
 ['aterrizaje','Operaciones',4,'¿Por qué los aviones aterrizan contra el viento?','La clave está en la diferencia entre la velocidad que siente el ala y la que marcan las ruedas.',
@@ -148,7 +153,7 @@ function render(){
  const first=stories[0]
  main.innerHTML='<section><a class="hero" href="#aterrizaje">'+photo(first)+'<div>'+label(first)+'<h1>'+first[3]+'</h1><p>'+first[4]+'</p></div></a><aside><h2>En esta edición</h2>'+stories.slice(1,5).map(x=>'<a href="#'+x[0]+'"><div>'+label(x)+'<h3>'+x[3]+'</h3></div>'+photo(x)+'</a>').join('')+'</aside></section><h2>Explora la aviación</h2>'+grid([stories[5],stories[6],stories[1]])
  }
- document.title=(s?.[3]||section||id||'La aviación desde todos los ángulos')+' | SkyLuxe News'
+ document.title=(s?.[3]||section||id||'La aviación desde todos los ángulos')+' | SkyLuxe Airway'
  window.scrollTo(0,0)
 }
 window.onhashchange=render
