@@ -135,64 +135,12 @@ if(in_array($action,['save','approve','reject'],true)){
  }
  saveFile($file,$db);back('Noticia guardada · '.$db[$id]['status']);
 }
-$simPath="$dir/sim.json";
-$flights=is_file($simPath)?json_decode(file_get_contents($simPath),true,32,JSON_THROW_ON_ERROR):[];
-if(str_starts_with($action,'sim-')){
- $key=$_POST['flight']??'';
- if($key!==''&&!isset($flights[$key]))stop('Vuelo inexistente',409);
- $prev=$flights[$key]??[];
- if(($prev['version']??0)!==(int)($_POST['version']??0))stop('Recarga los vuelos',409);
- $state=$prev['state']??'scheduled';
- if($action==='sim-cancel'&&$state==='scheduled')unset($flights[$key]);
- elseif($action==='sim-stop'&&$state==='live'){
-  $flights[$key]['state']='done';
-  $flights[$key]['version']++;
- }elseif(in_array($action,['sim-save','sim-start'],true)&&$state!=='done'){
-  $f=[];
-  foreach(['origin','destination','plane','simulator','start','stream','map'] as $name){
-   $v=trim($_POST[$name]??'');
-   if(($name!=='map'&&$v==='')||strlen($v)>($name==='stream'||$name==='map'?1024:90))stop('Revisa los datos del vuelo');
-   $f[$name]=$v;
-  }
-  foreach(['stream','map'] as $field){
-   $url=$f[$field];
-   if($url!==''&&(!filter_var($url,FILTER_VALIDATE_URL)||!str_starts_with($url,'https://')||parse_url($url,PHP_URL_USER)!==null))stop('Usa un enlace HTTPS público');
-  }
-  $date=DateTimeImmutable::createFromFormat('!Y-m-d\\TH:i',$f['start']);
-  if(!$date||$date->format('Y-m-d\\TH:i')!==$f['start'])stop('Fecha no válida');
-  $f['start']=$date->format(DATE_ATOM);
-  if($action==='sim-start'){
-   if(in_array('live',array_column($flights,'state'),true))stop('Finaliza primero el vuelo activo',409);
-   $state='live';
-  }
-  $key=$key?:bin2hex(random_bytes(10));
-  $flights[$key]=$f+['state'=>$state,'version'=>($prev['version']??0)+1];
- }else stop('Acción no disponible',409);
- saveFile($simPath,$flights);
- back('Simulación actualizada');
-}
 flock($lock,LOCK_UN);
 ?>
 <form method="post"><?=$token?><button name="action" value="sync">Actualizar bandeja</button>
 <a href="/">Ver portada</a> <button name="action" value="logout">Salir</button></form>
 <p><?=esc($warning)?></p>
-<details><summary><strong>SkyLuxe SIM · Gestionar vuelos</strong></summary>
-<p>Usa enlaces públicos, nunca claves de emisión. YouTube se detecta automáticamente. Activa el aviso manual solo como respaldo o para otras plataformas. Finaliza los avisos manuales al terminar.</p>
-<?php foreach([''=>[]]+array_reverse($flights,true) as $key=>$f):
-$st=$f['state']??'scheduled';?>
-<article><details><summary><?=esc($key?(['live'=>'En directo','scheduled'=>'Programado','done'=>'Finalizado'][$st].' · '.$f['origin'].' → '.$f['destination']):'Nuevo vuelo')?></summary>
-<p><?=esc($f['start']??'')?></p>
-<?php if($st!=='done'):?>
-<form method="post"><?=$token?><input type="hidden" name="flight" value="<?=esc($key)?>"><input type="hidden" name="version" value="<?=$f['version']??0?>">
-<?php foreach(['origin'=>'Origen','destination'=>'Destino','plane'=>'Avión','simulator'=>'Simulador','start'=>'Salida prevista (Madrid)','stream'=>'Enlace público del directo','map'=>'Seguimiento virtual (opcional)'] as $k=>$label):?>
-<label><?=$label?><input name="<?=$k?>" type="<?=['start'=>'datetime-local','stream'=>'url','map'=>'url'][$k]??'text'?>" <?=$k==='map'?'':'required'?> value="<?=esc(substr($f[$k]??'',0,$k==='start'?16:1024))?>"></label>
-<?php endforeach?>
-<button name="action" value="sim-save"><?=$key?'Guardar cambios':'Programar vuelo'?></button>
-<?php if($st==='live'):?><button name="action" value="sim-stop" formnovalidate>Finalizar directo</button>
-<?php else:?><button name="action" value="sim-start" class="gold">Activar directo en SIM</button>
-<?php if($key):?><button name="action" value="sim-cancel" formnovalidate>Cancelar vuelo</button><?php endif;endif?>
-</form><?php endif?></details></article>
-<?php endforeach?></details>
+<p><a href="/index.html">Abrir la web de simulación ↗</a></p>
 <?php foreach(['Pendiente'=>'Pendientes','Nueva'=>'Redactar noticia','Publicada'=>'Publicadas','Archivada'=>'Archivadas'] as $state=>$title):
 $list=$state==='Nueva'?[[]]:array_filter($db,fn($n)=>$n['status']===$state);?>
 <h2><?=$title?> <?=count($list)?></h2>
