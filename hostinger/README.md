@@ -14,20 +14,18 @@ Para Hostinger con PHP 8.2 o posterior, HTTPS obligatorio y allow_url_fopen acti
        <?php
        return ['hash'=>'HASH_GENERADO','github'=>'TOKEN_DE_LECTURA'];
 
-4. Copia admin.php, live.php e index.php de esta carpeta en public_html. Elimina conflictos con anteriores índices y reglas de redirección después de hacer copia. Excluye ambas rutas de la caché del alojamiento y CDN. No publiques editor.html, noticias.js ni sky-private. El archivo news.json se crea al guardar. Respalda sky-private y conserva sus datos al actualizar.
+4. Conserva la web de simulación completa en public_html, incluido su index.html original, live.php, live.js, recursos y configuración privada. Copia únicamente admin.php e index.php del periódico a public_html, previa comprobación de conflictos. Guarda la plantilla index.html del periódico exclusivamente en sky-private. Excluye la portada y el panel de cachés públicas. No publiques editor.html ni noticias.js. Respalda sky-private al actualizar.
 5. Entra por HTTPS en /admin.php. La sesión dura 30 minutos de inactividad. Al entrar o pulsar Actualizar bandeja se leen hasta 100 propuestas abiertas a main de ramas redaccion/ del mismo repositorio. Solo se importan identificadores nuevos con respecto a la base. El contenido se analiza como JSON sin ejecutar código. Las propuestas se copian una vez por URL. Los cambios posteriores en GitHub no reemplazan las ediciones locales.
 6. Comprueba el original y revisa el enlace final si lo modificas. Marca la verificación y pulsa Aprobar y publicar. El resultado cambia en la web al recargar. Retirar oculta también del archivo. Las decisiones se guardan en Hostinger y no modifican GitHub. Las propuestas deben seguir abiertas hasta importarlas. Conviene cerrar periódicamente las ya procesadas en GitHub.
    
 El histórico de noticias.js en main no se publica automáticamente. Para conservar una noticia anterior, introdúcela en Redactar noticia y apruébala. Los artículos de divulgación de la plantilla se mantienen. La automatización de ChatGPT sigue preparando propuestas, sin permisos para publicar en el servidor.
 
-## SkyLuxe SIM
+## Un dominio y dos entradas
 
-Actualiza también la plantilla privada index.html. En admin.php abre Gestionar vuelos para programar, editar o cancelar. Para otras plataformas o como respaldo, pulsa Activar directo en SIM. Al terminar pulsa Finalizar directo. Es un aviso manual y no controla el vídeo. Solo se permite uno activo. Usa únicamente enlaces públicos HTTPS sin credenciales para el vídeo y el seguimiento externo opcional.
+Configura el orden de índices en Hostinger para que / abra index.php. En servidores compatibles, ajusta la directiva en public_html/.htaccess conservando las demás reglas:
 
-La sección Simulación consulta index.php?sim=1 cada 20 segundos. Excluye esta ruta de la caché. Incluye sky-private/sim.json en las copias de seguridad. La versión HTML sin PHP muestra las actividades sin agenda.
+    DirectoryIndex index.php index.html
 
-### YouTube automático
+Comprueba que /index.html sigue abriendo la web original y que ninguna regla redirige esa ruta a /. El menú Simulación enlaza directamente a /index.html en la misma pestaña. Las direcciones antiguas del periódico con #Simulación y #directos también apuntan allí. Si la web original tiene enlaces a / que deban volver a simulación, ajústalos a /index.html. Prueba los accesos de cuenta, juegos y emisiones antes de cambiar el dominio público.
 
-Conserva private/connections.php y private/config.php de SkyLuxeAirway fuera de public_html, además de sky-private. El detector original usa skyYoutubeKey(), YouTube Data API v3 y cURL. Mantén la configuración de la clave en el servidor y los permisos de escritura para la caché en private. Excluye live.php de cachés públicas. Verifica que /live.php devuelve status ok. live puede ser null si no hay emisión.
-
-Solo Simulación consulta el detector. El canal @SkyLuxeFlightSimulator tiene prioridad sobre avisos manuales. Se comprueban las últimas 50 subidas públicas con caché de 60 segundos y consulta del navegador cada 20 segundos más el tiempo de respuesta. No actives el aviso manual para un directo automático, ya que persistiría hasta finalizarlo en el panel.
+El periódico no gestiona vuelos ni consulta YouTube. Conserva el detector instalado de SkyLuxeAirway. El archivo live.php de esta carpeta es una copia anterior que no se debe desplegar. La vista estática de la raíz del repositorio por sí sola no incluye la web de simulación. Para probar la integración utiliza la estructura PHP descrita arriba.
