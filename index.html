@@ -193,9 +193,23 @@ function simulation(){
  }
  async function refresh(){
   try{
-   const flights=window.simAPI?await (await fetch('index.php?sim=1',{cache:'no-store',signal:AbortSignal.timeout(10000)})).json():[]
-   if(closed||previous===JSON.stringify(flights))return
-   previous=JSON.stringify(flights)
+   const get=async url=>{
+    const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)})
+    if(!response.ok)throw Error()
+    return response.json()
+   }
+   const [flights,yt]=window.simAPI?await Promise.all([get('index.php?sim=1').catch(()=>[]),get('live.php').catch(()=>null)]):[[],null]
+   const video=yt?.status==='ok'?yt.live:null
+   const channel='https://www.youtube.com/@SkyLuxeFlightSimulator'
+   const valid=v=>v&&/^[\w-]{11}$/.test(v.id)
+   const watch=v=>'https://www.youtube.com/watch?v='+v.id
+   if(valid(video)){
+    const match=flights.find(f=>f.stream?.includes(video.id))
+    flights.unshift({state:'live',title:video.title,stream:watch(video),map:match?.map})
+   }
+   const snapshot=JSON.stringify([flights,yt])
+   if(closed||previous===snapshot)return
+   previous=snapshot
    flights.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))
    const live=flights.find(f=>f.state==='live'),queue=flights.filter(f=>f.state==='scheduled')
    next=live?null:queue.shift()
@@ -203,6 +217,14 @@ function simulation(){
    el('flight').innerHTML=f?'<small class="'+(live?'onair':'')+'">'+(live?'● En directo · Vuelo simulado':'Próximo vuelo simulado')+'</small><h3>'+route(f)+'</h3><p>'+info(f)+'</p>'+(live?link(f.stream,'Ver directo')+link(f.map,'Seguir vuelo virtual'):'<p>'+when(f)+'</p>'):'<p>Aún no hay vuelos programados. Mientras tanto, prueba el reto de cabina.</p>'
    list('agenda','Próximos vuelos',queue)
    list('past','Vuelos anteriores',flights.filter(f=>f.state==='done').reverse())
+   if(valid(video)){
+    el('flight').innerHTML='<small class="onair">● En directo · Vuelo simulado</small><h3>'+escapeText(video.title)+'</h3>'+link(watch(video),'Ver directo en YouTube')+link(live.map,'Seguir vuelo virtual')
+    if(video.embed)el('flight').innerHTML+='<iframe title="Vuelo simulado en YouTube" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;margin-top:18px" src="https://www.youtube-nocookie.com/embed/'+video.id+'"></iframe>'
+   }else if(!live){
+    el('flight').innerHTML+=link(channel+'/live','Consultar canal en YouTube')
+   }
+   const past=(yt?.past||[]).filter(valid)
+   if(past.length)el('past').innerHTML+='<h2>Repeticiones en YouTube</h2>'+past.map(v=>'<p class="row">'+link(watch(v),escapeText(v.title))+'</p>').join('')
    tick()
   }catch{
    if(!closed){previous=null;next=null;el('flight').textContent='Agenda temporalmente no disponible.'}
