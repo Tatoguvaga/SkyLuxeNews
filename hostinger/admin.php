@@ -177,7 +177,7 @@ flock($lock,LOCK_UN);
 <a href="/">Ver portada</a> <button name="action" value="logout">Salir</button></form>
 <p><?=esc($warning)?></p>
 <details><summary><strong>SkyLuxe SIM · Gestionar vuelos</strong></summary>
-<p>Usa enlaces públicos, nunca claves de emisión. Inicia el vídeo en tu plataforma y activa aquí el aviso solo para Simulación. Finalízalo al terminar.</p>
+<p>Usa enlaces públicos, nunca claves de emisión. YouTube se detecta automáticamente. Activa el aviso manual solo como respaldo o para otras plataformas. Finaliza los avisos manuales al terminar.</p>
 <?php foreach([''=>[]]+array_reverse($flights,true) as $key=>$f):
 $st=$f['state']??'scheduled';?>
 <article><details><summary><?=esc($key?(['live'=>'En directo','scheduled'=>'Programado','done'=>'Finalizado'][$st].' · '.$f['origin'].' → '.$f['destination']):'Nuevo vuelo')?></summary>
