@@ -73,6 +73,20 @@ footer{font-size:12px}
 .hero:before{background:linear-gradient(transparent 18%,#051020cb 68%,#051020)}
 @media(max-width:1050px){nav{justify-content:start;gap:24px}}
 @media(max-width:600px){.hero{min-height:470px}.hero h1{font-size:30px}}
+nav{gap:clamp(15px,2.7vw,34px)}
+nav a:last-child{color:#ffca75}
+.sky{background:linear-gradient(95deg,#071933fa,#09234455),url(https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?w=1200&q=80) center/cover;padding:5%;min-height:290px;display:grid;align-content:center}
+.sim{overflow-wrap:anywhere}
+.sim h1{font:bold italic clamp(35px,5vw,66px) Arial;color:#ffca75}
+.sim button,.sky a,.onair{display:inline-block;background:#ffca75;color:#071933;padding:12px 18px;margin:12px 12px 0 0;border-radius:6px;font-weight:bold}
+.onair{background:#ac1733;color:white}
+#clock{font-variant-numeric:tabular-nums;color:#ffda99}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:34px 0}
+.sim input{padding:9px;width:110px;margin:10px}
+.sim output{display:block}
+.sim .row{padding:14px 0;border-bottom:1px solid #ffffff44}
+#agenda:not(:empty){margin-top:30px}
+@media(max-width:800px){.duo{grid-template-columns:1fr}nav{flex-wrap:wrap;justify-content:center;gap:0 16px}nav a{padding:9px 0}}
 </style>
 <header>
 <button aria-label="Buscar" onclick="location.hash='buscar'"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Buscar</span></button>
@@ -123,7 +137,7 @@ const stories=[
 ]
 const photos=[null,'1436491865332-7a61a109cc05','1540339832862-474599807836','1517479149777-5f3b1511d5ad','1556388158-158ea5ccacbd','1473445730015-841f29a9490b','1530521954074-e64f6810b32d','1569154941061-e231b4725ef1','1540962351504-03099e0a754b','1504198453319-5ce911bafcde','1529074963764-98f45c47344b',]
 const main=document.querySelector('main'),nav=document.querySelector('nav')
-const sections=['Portada','Actualidad','Aeronaves','Mecánica','Control aéreo','Operaciones','Curiosidades','Viajes']
+const sections=['Portada','Actualidad','Aeronaves','Mecánica','Control aéreo','Operaciones','Curiosidades','Viajes','Simulación']
 const madrid=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'})
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const news=(window.noticias||[]).filter(n=>Date.parse(n.edicion)<=Date.now()&&n.fecha<=madrid.format(Date.now())&&/^https:\/\//.test(n.url)&&/^[a-z0-9-]+$/.test(n.id)).sort((a,b)=>b.fecha.localeCompare(a.fecha)||Date.parse(b.edicion)-Date.parse(a.edicion)).map(n=>{
@@ -152,11 +166,58 @@ const grid=list=>'<div class="grid">'+list.map(card).join('')+'</div>'
 const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 let saved=[]
 try{saved=JSON.parse(localStorage.skyNews||'[]')}catch{}
+let disposeSim=()=>{}
+function simulation(){
+ main.innerHTML=`<div class="sim">
+ <div class="sky"><small>Simulación aérea</small><h1>SkyLuxe SIM</h1><div id="flight" aria-live="polite"></div><p id="clock"></p></div>
+ <div id="agenda"></div>
+ <div class="duo"><div><h2>Reto de cabina</h2><p>El ATIS anuncia viento de 270°. ¿Qué pista apunta hacia el viento?</p>
+ <button>09</button> <button>27</button><p role="status"></p></div>
+ <div><h2>Calcula tu descenso</h2><p>Regla 3 a 1 · Solo para simulación</p>
+ <label>Pies que perder <input type="number" min="0" max="60000" value="30000"></label><output></output></div></div>
+ <div id="past"></div></div>`
+ const el=id=>main.querySelector('#'+id)
+ const input=main.querySelector('input')
+ input.oninput=()=>main.querySelector('output').textContent=input.value&&input.validity.valid?'Inicia el descenso a unos '+(input.value*0.003).toFixed(1)+' NM del objetivo.':'Introduce entre 0 y 60 000 pies.'
+ input.oninput()
+ main.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>main.querySelector('[role=status]').textContent=i?'¡Correcto! La pista 27 apunta aproximadamente a 270°.':'La pista 09 apunta al este. Prueba la dirección opuesta.')
+ const route=f=>escapeText(f.origin)+' → '+escapeText(f.destination)
+ const info=f=>escapeText(f.plane)+' · '+escapeText(f.simulator)
+ const when=f=>new Date(f.start).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Madrid'})+' · Madrid'
+ const link=(url,title)=>url?'<a target="_blank" rel="noopener noreferrer" href="'+escapeText(url)+'">'+title+' ↗</a>':''
+ const list=(id,title,items)=>el(id).innerHTML=items.length?'<h2>'+title+'</h2>'+items.map(f=>'<p class="row">'+route(f)+' · '+info(f)+'<br>'+when(f)+'</p>').join(''):''
+ let next,previous,closed=false,timer
+ function tick(){
+  const t=next?Math.floor((Date.parse(next.start)-Date.now())/1000):0
+  el('clock').textContent=!next?'':t<=0?'A la espera del inicio':Math.floor(t/86400)+' d · '+Math.floor(t/3600)%24+' h · '+Math.floor(t/60)%60+' min · '+t%60+' s'
+ }
+ async function refresh(){
+  try{
+   const flights=window.simAPI?await (await fetch('index.php?sim=1',{cache:'no-store',signal:AbortSignal.timeout(10000)})).json():[]
+   if(closed||previous===JSON.stringify(flights))return
+   previous=JSON.stringify(flights)
+   flights.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))
+   const live=flights.find(f=>f.state==='live'),queue=flights.filter(f=>f.state==='scheduled')
+   next=live?null:queue.shift()
+   const f=live||next
+   el('flight').innerHTML=f?'<small class="'+(live?'onair':'')+'">'+(live?'● En directo · Vuelo simulado':'Próximo vuelo simulado')+'</small><h3>'+route(f)+'</h3><p>'+info(f)+'</p>'+(live?link(f.stream,'Ver directo')+link(f.map,'Seguir vuelo virtual'):'<p>'+when(f)+'</p>'):'<p>Aún no hay vuelos programados. Mientras tanto, prueba el reto de cabina.</p>'
+   list('agenda','Próximos vuelos',queue)
+   list('past','Vuelos anteriores',flights.filter(f=>f.state==='done').reverse())
+   tick()
+  }catch{
+   if(!closed){previous=null;next=null;el('flight').textContent='Agenda temporalmente no disponible.'}
+  }finally{if(!closed&&window.simAPI)timer=setTimeout(refresh,20000)}
+ }
+ const clock=setInterval(tick,1000)
+ disposeSim=()=>{closed=true;clearTimeout(timer);clearInterval(clock)}
+ refresh()
+}
 function render(){
+ disposeSim()
  const id=location.hash.slice(1), s=stories.find(x=>x[0]===id)
  const section=sections.find(x=>encodeURIComponent(x)===id)
  nav.innerHTML=sections.map((x,i)=>'<a class="'+((s?.[1]||section||(!id?'Portada':''))===x?'active':'')+'" href="#'+(i?encodeURIComponent(x):'')+'">'+x+'</a>').join('')
- if(s){
+ if(section==='Simulación'){simulation()}else if(s){
  main.innerHTML='<article><div class="line"><a href="#">← Portada</a><button></button></div>'+label(s)+'<h1>'+s[3]+'</h1>'+source(s)+'<p>'+s[4]+'</p>'+photo(s)+s.slice(5).map((t,i)=>i===1?'<h2>'+t+'</h2>':'<p>'+t+'</p>').join('')+'</article><h2>Sigue leyendo</h2>'+grid(stories.filter(x=>x!==s).slice(0,3))
  const btn=main.querySelector('button')
  const update=()=>btn.textContent=saved.includes(id)?'Quitar de guardados':'Guardar artículo'
