@@ -67,6 +67,12 @@ main{margin-top:16px}
 nav{gap:23px}
 footer{font-size:12px}
 }
+.credit{color:#d4e6f9;line-height:1.75;font-size:14px}
+.archive{display:block;color:#ffca75;margin-top:30px}
+.grid+h2,main>p+h2{margin-top:42px}
+.hero:before{background:linear-gradient(transparent 18%,#051020cb 68%,#051020)}
+@media(max-width:1050px){nav{justify-content:start;gap:24px}}
+@media(max-width:600px){.hero{min-height:470px}.hero h1{font-size:30px}}
 </style>
 <header>
 <button aria-label="Buscar" onclick="location.hash='buscar'"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Buscar</span></button>
@@ -76,6 +82,7 @@ footer{font-size:12px}
 <nav></nav>
 <main></main>
 <footer><a href="#">SkyLuxe Airway ↑</a> La aviación desde todos los ángulos</footer>
+<script src="noticias.js"></script>
 <script>
 const stories=[
 ['aterrizaje','Operaciones',4,'¿Por qué los aviones aterrizan contra el viento?','La clave está en la diferencia entre la velocidad que siente el ala y la que marcan las ruedas.',
@@ -116,9 +123,30 @@ const stories=[
 ]
 const photos=[null,'1436491865332-7a61a109cc05','1540339832862-474599807836','1517479149777-5f3b1511d5ad','1556388158-158ea5ccacbd','1473445730015-841f29a9490b','1530521954074-e64f6810b32d','1569154941061-e231b4725ef1','1540962351504-03099e0a754b','1504198453319-5ce911bafcde','1529074963764-98f45c47344b',]
 const main=document.querySelector('main'),nav=document.querySelector('nav')
-const sections=['Portada','Aeronaves','Mecánica','Control aéreo','Operaciones','Curiosidades','Viajes']
+const sections=['Portada','Actualidad','Aeronaves','Mecánica','Control aéreo','Operaciones','Curiosidades','Viajes']
+const madrid=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'})
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const news=(window.noticias||[]).filter(n=>Date.parse(n.edicion)<=Date.now()&&n.fecha<=madrid.format(Date.now())&&/^https:\/\//.test(n.url)&&/^[a-z0-9-]+$/.test(n.id)).sort((a,b)=>b.fecha.localeCompare(a.fecha)||Date.parse(b.edicion)-Date.parse(a.edicion)).map(n=>{
+ const item=['nota-'+n.id,'Actualidad',Number(n.foto),...[n.titulo,n.resumen,n.texto,'SkyLuxe te lo explica',n.contexto].map(escapeText)]
+ item.info=n
+ item.date=new Date(n.fecha+'T12:00Z').toLocaleDateString('es-ES',{dateStyle:'medium',timeZone:'Europe/Madrid'})
+ return item
+})
+const guides=stories.slice()
+stories.unshift(...news)
+function recent(){
+ const day=new Date(madrid.format(Date.now())+'T00:00Z')
+ day.setUTCDate(day.getUTCDate()-1)
+ return news.filter(s=>s.info.fecha>=day.toISOString().slice(0,10))
+}
+function source(s){
+ if(!s.info)return ''
+ const n=s.info
+ const edition=new Date(n.edicion).toLocaleString('es-ES',{timeZone:'Europe/Madrid',dateStyle:'medium',timeStyle:'short'})
+ return '<div class="credit">Redacción SkyLuxe Airway · Edición del '+edition+' (Madrid) · '+Math.ceil(s.join(' ').split(/ +/).length/220)+' min de lectura<br>Fuente del '+s.date+' · <a href="'+escapeText(n.url)+'" target="_blank" rel="noopener noreferrer">'+escapeText(n.fuente)+' ↗</a></div>'
+}
 const photo=s=>'<img alt="" src="https://images.unsplash.com/photo-'+photos[s[2]]+'?w=1200&q=80">'
-const label=s=>'<small>'+s[1]+'</small>'
+const label=s=>'<small>'+s[1]+(s.info?' · '+s.date:'')+'</small>'
 const card=s=>'<a href="#'+s[0]+'">'+photo(s)+label(s)+'<h3>'+s[3]+'</h3></a>'
 const grid=list=>'<div class="grid">'+list.map(card).join('')+'</div>'
 const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
@@ -129,7 +157,7 @@ function render(){
  const section=sections.find(x=>encodeURIComponent(x)===id)
  nav.innerHTML=sections.map((x,i)=>'<a class="'+((s?.[1]||section||(!id?'Portada':''))===x?'active':'')+'" href="#'+(i?encodeURIComponent(x):'')+'">'+x+'</a>').join('')
  if(s){
- main.innerHTML='<article><div class="line"><a href="#">← Portada</a><button></button></div>'+label(s)+'<h1>'+s[3]+'</h1><p>'+s[4]+'</p>'+photo(s)+s.slice(5).map((t,i)=>i===1?'<h2>'+t+'</h2>':'<p>'+t+'</p>').join('')+'</article><h2>Sigue leyendo</h2>'+grid(stories.filter(x=>x!==s).slice(0,3))
+ main.innerHTML='<article><div class="line"><a href="#">← Portada</a><button></button></div>'+label(s)+'<h1>'+s[3]+'</h1>'+source(s)+'<p>'+s[4]+'</p>'+photo(s)+s.slice(5).map((t,i)=>i===1?'<h2>'+t+'</h2>':'<p>'+t+'</p>').join('')+'</article><h2>Sigue leyendo</h2>'+grid(stories.filter(x=>x!==s).slice(0,3))
  const btn=main.querySelector('button')
  const update=()=>btn.textContent=saved.includes(id)?'Quitar de guardados':'Guardar artículo'
  update()
@@ -138,6 +166,9 @@ function render(){
  update()
  try{localStorage.skyNews=JSON.stringify(saved)}catch{btn.textContent+=' (solo esta sesión)'}
  }
+ }else if(id==='Actualidad'){
+ const fresh=recent(), older=news.filter(x=>!fresh.includes(x))
+ main.innerHTML='<h2>Hoy y ayer</h2>'+(fresh.length?grid(fresh):'<p>Sin novedades verificadas de hoy o ayer.</p>')+'<h2>Archivo de noticias</h2>'+(older.length?grid(older):'<p>Las noticias anteriores aparecerán aquí.</p>')
  }else if(id==='buscar'){
  main.innerHTML='<h2>Buscar artículos</h2><input aria-label="Buscar artículos" placeholder="Prueba con motores, pista o viento…" type="search"><div></div>'
  const input=main.querySelector('input')
@@ -150,8 +181,8 @@ function render(){
  const list=stories.filter(x=>section?x[1]===section:saved.includes(x[0]))
  main.innerHTML='<h2>'+(section||'Guardados en este navegador')+'</h2>'+(list.length?grid(list):'Pulsa «Guardar artículo» durante la lectura para encontrarlo aquí.')
  }else{
- const first=stories[0]
- main.innerHTML='<section><a class="hero" href="#aterrizaje">'+photo(first)+'<div>'+label(first)+'<h1>'+first[3]+'</h1><p>'+first[4]+'</p></div></a><aside><h2>En esta edición</h2>'+stories.slice(1,5).map(x=>'<a href="#'+x[0]+'"><div>'+label(x)+'<h3>'+x[3]+'</h3></div>'+photo(x)+'</a>').join('')+'</aside></section><h2>Explora la aviación</h2>'+grid([stories[5],stories[6],stories[1]])
+ const first=recent()[0]||guides[0]
+ main.innerHTML='<section><a class="hero" href="#'+first[0]+'" >'+photo(first)+'<div>'+label(first)+'<h1>'+first[3]+'</h1><p>'+first[4]+'</p></div></a><aside><h2>En esta edición</h2>'+stories.filter(x=>x!==first).slice(0,4).map(x=>'<a href="#'+x[0]+'"><div>'+label(x)+'<h3>'+x[3]+'</h3></div>'+photo(x)+'</a>').join('')+'</aside></section><h2>Explora la aviación</h2>'+grid(guides.filter(x=>x!==first&&!stories.filter(t=>t!==first).slice(0,4).includes(x)))+'<a class="archive" href="#Actualidad">Ver actualidad y archivo →</a>'
  }
  document.title=(s?.[3]||section||id||'La aviación desde todos los ángulos')+' | SkyLuxe Airway'
  window.scrollTo(0,0)
