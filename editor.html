@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redacción · SkyLuxe Airway</title>
+<style>
+body{background:#081d37;color:white;font:16px/1.5 system-ui;max-width:680px;margin:3em auto;padding:0 5%}
+h1,button{color:#ffca75}input,textarea,select,button{display:block;width:100%;padding:10px;box-sizing:border-box;font:inherit;margin:5px 0 18px;border-radius:6px;border:none}
+button{background:#ffca75;color:#081d37;cursor:pointer;font-weight:bold}textarea{height:130px}
+</style>
+<h1>Redacción · SkyLuxe Airway</h1>
+<p id="status">No se pudo cargar el archivo. Abre el editor junto a noticias.js.</p>
+<form hidden>
+<label>Titular<input name="titulo" maxlength="110" required></label>
+<label>Fecha del comunicado original<input type="date" name="fecha" required></label>
+<label>Organismo o medio<input name="fuente" required></label>
+<label>Enlace a la fuente<input type="url" pattern="https://.+" name="url" required></label>
+<label>Foto ilustrativa<select name="foto"><option value="4">Aterrizaje</option><option value="7">Aeropuerto</option><option value="3">Ala</option><option value="2">Cabina de pasajeros</option><option value="6">Viajeros</option></select></label>
+<label>Resumen de portada<textarea name="resumen" maxlength="190" required></textarea></label>
+<label>Noticia<textarea name="texto" required></textarea></label>
+<label>SkyLuxe te lo explica<textarea name="contexto" required></textarea></label>
+<button>Descargar noticias.js con la nueva noticia</button>
+</form>
+<p>Revisa los datos antes de descargar. La descarga incluye el historial y registra la hora de edición. Para publicarla, sustituye noticias.js en el repositorio y actualiza el alojamiento. Conserva este editor fuera del sitio público.</p>
+<script src="noticias.js"></script>
+<script>
+const form=document.querySelector('form')
+if(Array.isArray(window.noticias)){
+ document.querySelector('#status').textContent='Noticias cargadas: '+noticias.length+'. Usa siempre la última versión del archivo.'
+ form.hidden=false
+ form.elements.fecha.max=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(Date.now())
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ const item=Object.fromEntries(new FormData(form))
+ if(Object.values(item).some(v=>!v.trim()))return alert('Completa todos los campos.')
+ if(noticias.some(n=>n.url===item.url))return alert('Esta fuente ya figura en el archivo.')
+ item.id=Date.now().toString()
+ item.edicion=new Date().toISOString()
+ noticias.unshift(item)
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['window.noticias = '+JSON.stringify(noticias,null,2)+';\n'],{type:'text/javascript'}))
+ a.download='noticias.js'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ form.reset()
+ document.querySelector('#status').textContent='Noticias incluidas en la descarga: '+noticias.length
+}
+</script></html>
