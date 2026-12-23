@@ -19,3 +19,9 @@ Para Hostinger con PHP 8.2 o posterior, HTTPS obligatorio y allow_url_fopen acti
 6. Comprueba el original y revisa el enlace final si lo modificas. Marca la verificación y pulsa Aprobar y publicar. El resultado cambia en la web al recargar. Retirar oculta también del archivo. Las decisiones se guardan en Hostinger y no modifican GitHub. Las propuestas deben seguir abiertas hasta importarlas. Conviene cerrar periódicamente las ya procesadas en GitHub.
    
 El histórico de noticias.js en main no se publica automáticamente. Para conservar una noticia anterior, introdúcela en Redactar noticia y apruébala. Los artículos de divulgación de la plantilla se mantienen. La automatización de ChatGPT sigue preparando propuestas, sin permisos para publicar en el servidor.
+
+## SkyLuxe SIM
+
+Actualiza también la plantilla privada index.html. En admin.php abre Gestionar vuelos para programar, editar o cancelar. Emite desde la plataforma de vídeo y pulsa Activar directo en SIM. Al terminar pulsa Finalizar directo. Es un aviso manual y no controla el vídeo. Solo se permite uno activo. Usa únicamente enlaces públicos HTTPS sin credenciales para el vídeo y el seguimiento externo opcional.
+
+La sección Simulación consulta index.php?sim=1 cada 20 segundos. Excluye esta ruta de la caché. Incluye sky-private/sim.json en las copias de seguridad. La versión HTML sin PHP muestra las actividades sin agenda.
