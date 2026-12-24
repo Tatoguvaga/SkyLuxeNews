@@ -1,5 +1,17 @@
 window.noticias = [
   {
+    "id": "aena-calificacion-sp-20261223",
+    "fecha": "2026-12-23",
+    "edicion": "2026-12-24T07:58:12+01:00",
+    "fuente": "Aena",
+    "url": "https://www.aena.es/es/prensa/sp-global-ratings-asigna-a-aena-una-calificacion-crediticia-de-emisor-a---largo-plazo-de-aa--con-perspectiva-estable.html&p=1575078740846",
+    "foto": 7,
+    "titulo": "S&P asigna a Aena una calificación AA- con perspectiva estable",
+    "resumen": "La agencia destaca el tamaño de la red española y la propiedad de los aeropuertos al evaluar la capacidad de Aena para pagar su deuda a largo plazo.",
+    "texto": "Aena comunicó el 23 de diciembre que S&P Global Ratings le ha otorgado una nota de emisor a largo plazo un escalón por encima de la de España. Según el gestor, la evaluación contempla que los aeropuertos de su red española cierren 2026 con unos 330 millones de pasajeros. Esa cifra es una previsión. S&P también valora que Aena sea propietaria de los activos de la red española, lo que evita la incertidumbre de tener que renovar concesiones.",
+    "contexto": "¿Qué significa «perspectiva estable»? S&P considera poco probable que la nota cambie a medio plazo. Para entender por qué importa al financiar obras, piensa en dos aeropuertos con el mismo tráfico. Si uno depende de una concesión que está a punto de vencer, hay más incertidumbre sobre quién cobrará los ingresos futuros. Esos ingresos cuentan a la hora de evaluar la capacidad de devolver un préstamo."
+  },
+  {
     "id": "easa-epas-2027",
     "fecha": "2026-12-22",
     "edicion": "2026-12-23T19:18:00+01:00",
