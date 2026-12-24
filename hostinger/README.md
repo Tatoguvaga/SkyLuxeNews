@@ -20,6 +20,10 @@ Para Hostinger con PHP 8.2 o posterior, HTTPS obligatorio y allow_url_fopen acti
    
 El histórico de noticias.js en main no se publica automáticamente. Para conservar una noticia anterior, introdúcela en Redactar noticia y apruébala. Los artículos de divulgación de la plantilla se mantienen. La automatización de ChatGPT sigue preparando propuestas, sin permisos para publicar en el servidor.
 
+## Copia integrada del simulador
+
+Descarga el repositorio completo. La carpeta `simulador/` contiene la copia de SkyLuxeAirway (commit `c45902b20d4eb9d9b5da464fce364923e67fbb89`). Para actualizar Hostinger, sigue `simulador/README.md` y combina los archivos de `simulador/public_html/` con el `public_html/` existente. Copia las actualizaciones de `simulador/private/` a la carpeta `private/` hermana, sin sustituir el archivo de configuración real. Si la base de datos ya está instalada, no vuelvas a importar las migraciones. Aplica después los pasos anteriores para el periódico: su plantilla `index.html` va a `sky-private/`, no a `public_html/`. No copies `hostinger/live.php`, porque el simulador tiene la versión vigente. No publiques `private/`, `database/` ni `sky-private/` en la raíz web. El botón Volver a noticias de la copia usa una ruta relativa válida tanto en la vista estática como en Hostinger.
+
 ## Un dominio y dos entradas
 
 Configura el orden de índices en Hostinger para que / abra index.php. En servidores compatibles, ajusta la directiva en public_html/.htaccess conservando las demás reglas:
@@ -28,4 +32,4 @@ Configura el orden de índices en Hostinger para que / abra index.php. En servid
 
 Comprueba que /index.html sigue abriendo la web original y que ninguna regla redirige esa ruta a /. El menú Simulación enlaza directamente a /index.html en la misma pestaña. Las direcciones antiguas del periódico con #Simulación y #directos también apuntan allí. Si la web original tiene enlaces a / que deban volver a simulación, ajústalos a /index.html. Prueba los accesos de cuenta, juegos y emisiones antes de cambiar el dominio público.
 
-El periódico no gestiona vuelos ni consulta YouTube. Conserva el detector instalado de SkyLuxeAirway. El archivo live.php de esta carpeta es una copia anterior que no se debe desplegar. La vista estática de la raíz del repositorio por sí sola no incluye la web de simulación. Para probar la integración utiliza la estructura PHP descrita arriba.
+El periódico no gestiona vuelos ni consulta YouTube. Conserva el detector instalado de SkyLuxeAirway. El archivo live.php de esta carpeta es una copia anterior que no se debe desplegar. La vista estática de la raíz del repositorio incluye ahora una copia de la web de simulación en `simulador/public_html/`. El menú Simulación y el botón Volver a noticias permiten navegar entre las dos vistas. Las funciones PHP, la base de datos, la autenticación y la consulta de directos requieren Hostinger.

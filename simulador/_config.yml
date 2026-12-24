@@ -1,0 +1,9 @@
+title: SkyLuxe Airway
+exclude:
+  - private
+  - database
+  - scripts
+  - tests
+  - README.md
+  - public_html/api.php
+  - public_html/material.php

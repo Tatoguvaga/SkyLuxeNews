@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz de cabina · SkyLuxe Airway</title><link rel="stylesheet" href="style.css?v=skyluxe1"></head>
+<body>
+<header><button id="home" aria-label="Volver al menú"><svg viewBox="0 0 64 42" width="50" fill="#ffca77"><path d="M1 15h28L61 1 36 23H14zm13 11h20l-7 6H21zm15 9L62 8 38 41z"/></svg><span>SKYLUXE<small>A I R W A Y</small></span></button>
+<div><button id="sound" aria-pressed="false">♫ Audio</button> <button id="help">Cómo jugar</button></div></header>
+<main id="menu"><a class="catalog" href="../juegos.html">← Volver a Juegos</a>
+<section class="hero"><div><b>SKYLUXE  /  SIMULACIÓN</b><h1>Quiz de <em>cabina</em></h1><p>Lee los instrumentos. Interpreta el vuelo.<br>¿Hasta dónde llegarás?</p><div id="range"></div><label id="timing" hidden><input type="checkbox" checked id="timed"><span id="seconds"></span></label><button class="gold" id="start">▶ &nbsp; Jugar ahora</button></div></section>
+<section class="choose"><h2>Elige tu modo</h2><div id="modes"></div></section></main>
+<main id="game" hidden>
+<div class="stats"><b id="mode"></b><span id="count"></span><span id="lives"></span><span id="clock"></span><strong id="score"></strong><button id="pause">Ⅱ Pausa</button></div>
+<div class="track"><div id="progress"></div></div>
+<div class="layout"><section id="cockpit" aria-label="Panel de instrumentos">
+<div id="sky"><div id="mountains"></div><button id="view" hidden>3D</button></div>
+<div id="panel"></div>
+<div class="strip"><span>SL–200</span><span>✦ SKYLUXE</span><span id="wind"></span></div></section>
+<section class="quiz">
+<b id="topic"></b><h2 id="question" tabindex="-1"></h2><div id="answers"></div>
+<button id="hint">◇ Ver pista</button><p id="clue" hidden></p>
+<div id="feedback" aria-live="polite" hidden><strong id="verdict"></strong><p id="why"></p><button id="next" class="gold">Siguiente →</button></div>
+</section></div></main>
+<main id="result" hidden><section><div id="badge"></div><b id="grade"></b><h1 id="summary"></h1><p id="detail"></p><div id="totals"></div><p id="record"></p><button class="gold" id="again">↻ Repetir</button> <button id="back">Cambiar modo</button><a class="catalog" href="../juegos.html">← Volver a Juegos</a><details id="review"><summary>Repasar respuestas</summary><div id="errors"></div></details></section></main>
+<footer>SkyLuxe Airway · Solo para simulación y entretenimiento</footer>
+<dialog id="modal"><h2 id="title"></h2><div id="body"></div><button class="gold" id="resume">Continuar</button> <button id="leave">Salir al menú</button></dialog>
+<script src="questions.js?v=niveles2"></script><script src="panel.js?v=2"></script><script src="game.js?v=niveles2"></script>
+</body></html>

@@ -1,0 +1,21 @@
+header.wrap .live.is-live {
+  display:inline-flex; align-items:center; gap:9px; white-space:nowrap;
+  border-color:#ff5969; background:#541727; color:#fff;
+  font:700 .83rem/1.5 Arial,sans-serif; letter-spacing:.04em;
+}
+header.wrap .live.is-live:hover {background:#761c30}
+header.wrap .live.is-live svg {display:none}
+header.wrap .live.is-live::before {
+  content:""; width:9px; height:9px; border-radius:50%;
+  background:#ff475b; box-shadow:0 0 0 4px #ff475b38;
+  animation:skyLivePulse 1.5s ease-in-out infinite;
+}
+@keyframes skyLivePulse {
+  50% {opacity:.42;box-shadow:0 0 0 1px #ff475b22}
+}
+@media(prefers-reduced-motion:reduce){
+  header.wrap .live.is-live::before{animation:none}
+}
+@media(max-width:420px){
+  header.wrap .live.is-live {font-size:.72rem;padding:6px 9px;gap:7px}
+}

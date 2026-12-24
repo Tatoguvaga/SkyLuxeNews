@@ -1,0 +1,70 @@
+#school{min-height:72vh;outline:none}
+#school h1{font:800 clamp(2.2rem,4.4vw,4.2rem)/1.07 Arial;letter-spacing:-.05em;margin:15px 0}
+#school h2{margin:18px 0;font-size:clamp(1.45rem,2vw,2rem)}
+#school h3{margin:6px 0;font-size:1.28rem}
+#school p{color:#c6d6e8;margin:10px 0 20px;line-height:1.65}
+#school .banner{background:linear-gradient(90deg,#08101d 4%,#08101de8 32%,#08101d22 84%),url(assets/ala.webp) right center/auto 100% no-repeat;border-block:1px solid #283649;padding:clamp(32px,5vw,70px) 0}
+#school .inner{margin:32px auto 68px;width:min(92%,1060px)}
+#school .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+#school .panel{border:1px solid #2b425b;background:linear-gradient(125deg,#142439,#0c1726);padding:clamp(16px,2.1vw,30px);border-radius:16px;margin-bottom:16px;overflow-wrap:anywhere}
+#school .grid .panel{margin:0;display:flex;flex-direction:column;justify-content:space-between}
+#school .eyebrow,#school .textlink{color:#ffcd7a}
+#school .eyebrow{font:bold .82rem/1.6 monospace;letter-spacing:1.5px;text-transform:uppercase}
+#school .textlink{text-decoration:underline;text-underline-offset:4px}
+#school .crumb{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:24px;color:#ffcd7a}
+#school .line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #35435a}
+#school .line:last-child{border:0}
+#school small{color:#a7bed6;font-size:.89rem}
+#school progress{display:block;width:100%;height:10px;accent-color:#ffc56b;margin:12px 0}
+#school .read{font-size:1.12rem;max-width:820px}
+#school .read p{white-space:pre-line}
+#school .read img{max-width:100%;border-radius:12px}
+#school .choice{display:block;width:100%;text-align:left;padding:15px;border:1px solid #465e7d;border-radius:10px;margin:12px 0;background:#112034}
+#school .choice[aria-pressed=true]{color:#ffce7d;border-color:#ffc56b;background:#2c2926}
+#school .actions{margin:16px 0;gap:10px}
+#school .btn{font-size:.96rem;padding:11px 16px}
+#school input,#school textarea,#school select{font:inherit;width:100%;padding:11px;border:1px solid #39536e;border-radius:8px;background:#091322;color:white;display:block;margin:6px 0 15px}
+#school .pass{color:#69e8c1}
+#school .cert{text-align:center;border:4px double #f4c572;padding:7%;margin:1rem 0;background:#102239}
+#school .cert h2{font:italic 2.4rem Georgia}
+#school .source{display:block;color:#ffcf80;text-decoration:underline;padding:6px 0}
+#school .panel:hover{border-color:#536984}
+#school #dial{text-align:center;color:#ffcc7c;font:700 2rem monospace}
+@media(max-width:700px){#school .banner{background-position:63% center;background-size:cover}#school .line{flex-wrap:wrap}#school .read{font-size:1rem}}
+@media print{body{background:white!important;color:black!important}header,footer,#school .inner>:not(.cert){display:none!important}#school .cert,#school .cert *{background:white!important;color:#14243a!important}}
+#school .film{margin:28px 0}
+#school .film video,#school .film iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid #37516b;border-radius:14px;background:#04101f;margin:10px 0}
+#school .scene{display:block;width:100%;height:auto;max-height:350px;stroke:none;fill:none;border-radius:12px;background:linear-gradient(#40608020 1px,transparent 1px),linear-gradient(90deg,#40608020 1px,transparent 1px),radial-gradient(ellipse,#163048,#041221);background-size:28px 28px,28px 28px,cover}
+#school .lab output{margin-left:6px;color:#ffcd7a}
+#school .lab label{display:block;margin-top:12px}
+#school .lab input[type=range]{accent-color:#ffc66d;padding:0;min-height:32px;cursor:pointer}
+#school .airframe{position:relative;width:min(100%,640px);margin:auto}
+#school .hot,#school .clouds span{position:absolute;background:#ffd17d;color:#071627;width:38px;height:38px;border:2px solid #101e30;border-radius:100%;font:bold 17px/34px Arial;box-shadow:0 0 0 5px #ffd17d55}
+#school .hot{transform:translate(-50%,-50%)}
+#school .chips,#school .clouds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:12px 0}
+#school .chips button{border:1px solid #54728a;padding:15px 10px;border-radius:9px;font-size:1rem;overflow-wrap:anywhere}
+#school .chips b{display:block;color:#ffce77;font-size:1.55rem}
+#school .clouds{grid-template-columns:1fr 1fr}
+#school .clouds button{position:relative;aspect-ratio:1.5;background-image:url(assets/nubes.webp);background-size:200% 200%;border-radius:8px}
+#school .clouds span{top:9px;left:9px}
+#school .lab [aria-pressed=true]{outline:3px solid #70ebd5;outline-offset:1px}
+#school #judgement,#school .transmission{margin:18px 0;padding:14px;background:#061322;border-left:3px solid #73dce3;color:#ddf7ff;font-size:1rem}
+#school .transmission{font:bold 1.15rem/1.7 monospace;color:#74e9c5}
+@media(max-width:500px){#school .hot{width:29px;height:29px;font-size:14px;line-height:24px}#school .chips{grid-template-columns:1fr 1fr}}
+
+#school .conceptos div{padding:12px 0;border-bottom:1px solid #ffffff20}
+#school .conceptos dt{font-weight:700;color:#ffcb78}
+#school .conceptos dd{margin:4px 0 0;color:#d4dfef;line-height:1.6}
+#school .caso{border-left:4px solid #ffcb78}
+#school .caso p{margin:0;white-space:pre-line}
+#school .plate{margin:0 0 24px;border:1px solid #335571;border-radius:18px;background:#0d1d30;overflow:hidden}
+#school .drawing{position:relative}
+#school .drawing img{width:100%;height:auto;max-height:none;display:block;margin:0;border:0;border-radius:0}
+#school .plate .pin{position:absolute;transform:translate(-50%,-50%);width:clamp(24px,8%,42px);padding:0;aspect-ratio:1;border-radius:50%;background:transparent}
+#school .pin:is(:hover,:focus-visible,[aria-pressed=true]){box-shadow:0 0 0 3px #86edff,0 0 16px #75e6fa;outline:none}
+#school .plate figcaption{padding:16px;color:#c6d6e8}
+#school .keys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#school .keys button{border:1px solid #476784;border-radius:20px;padding:8px 13px;color:white;font-size:.94rem}
+#school .keys button[aria-pressed=true]{background:#ffcb78;color:#101f33;border-color:#ffcb78}
+#school .meaning{border-left:3px solid #75e6fa;padding:6px 12px;color:#e3efff}
+#school .meaning strong{color:#75e6fa}

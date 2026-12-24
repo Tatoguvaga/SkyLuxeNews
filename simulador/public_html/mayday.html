@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAYDAY 2.0 · SkyLuxe Airway</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1260px;padding:18px;background:#060c14;color:#e4edf7;font:14px/1.5 Arial,sans-serif}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px}.logo,h1{font-weight:900;letter-spacing:5px;font-style:italic;font-size:28px}em{color:#ff6969}
+small,summary{font:bold 11px/1.6 monospace;letter-spacing:1px;color:#99b2ca}
+button,select{font:inherit;color:inherit;background:#152337;border:1px solid #30445b;border-radius:7px;padding:12px;cursor:pointer}
+button:hover{background:#203b54;border-color:#64cbff}button:disabled{opacity:.5}
+.primary{background:#e8bc73;color:#101722;font-weight:bold;padding:16px 25px}.primary:hover{background:#f7d79d}
+article,aside,section{background:#0d1725;border:1px solid #223449;border-radius:10px;padding:18px;overflow:hidden}
+.hero{padding:32px;background:radial-gradient(ellipse at 80% 10%,#21435d,transparent 65%),#0c1828;position:relative}
+.hero:after{content:'✈';position:absolute;right:5%;top:-80px;font-size:285px;color:#79bada20;transform:rotate(-25deg)}
+h1{font-size:clamp(34px,8vw,88px);margin:12px 0 0}.hero p{max-width:560px;color:#b2c4d6;font-size:16px}
+.gold,time{color:#e8bc73}.green,output{color:#53e4ba}
+.grid,nav,#options,#strip,#deck{display:grid;gap:12px;margin:14px 0}
+.grid{grid-template-columns:repeat(3,1fr)}.grid button{text-align:left;padding:20px;background:#0e1b2b}.grid strong{display:block;font-size:18px;margin:8px 0}
+.grid .selected{border-color:#edbd72;background:#282722}
+label,select{display:block;flex:1}select{width:100%;margin-top:5px}#config{align-items:end;margin-bottom:20px}
+#strip{grid-template-columns:repeat(4,1fr)}#strip b{display:block;font-size:18px}
+#deck{grid-template-columns:190px 1fr 260px}#stats div{padding:12px 0;border-bottom:1px solid #243449}
+output,time{display:block;font:bold 24px monospace}progress{width:100%;accent-color:#53e4ba;height:7px}
+#map{position:relative;padding:0;min-height:320px;background:#081822}svg{width:100%;height:100%;position:absolute}#map button{position:absolute;right:8px;top:8px;font-size:11px}
+#radio{overflow:auto;height:365px;scrollbar-width:thin}#radio p{border-left:2px solid #61c9f8;padding-left:9px;color:#c3d2e1}#radio small{color:#61c9f8;display:block}
+nav{grid-template-columns:repeat(6,1fr)}nav button{font:bold 11px Arial;background:linear-gradient(#1b2b3d,#101b29);padding:16px 4px;box-shadow:inset 0 -3px #050b12}
+nav button:before{display:block;content:'';margin:0 auto 10px;width:25px;height:4px;background:#405165}nav .on:before{background:#50e6ac;box-shadow:0 0 10px #50e6ac}nav .alert:before{background:#ff5656;box-shadow:0 0 12px #ff5656}
+#warning{padding:12px 15px;background:#39171f;border:1px solid #86323e;border-radius:6px;color:#ff8383;font-weight:bold}
+#decision{border-top:3px solid #edb35f;margin-bottom:12px}#options{grid-template-columns:1fr 1fr}#options button{text-align:left}#options b{color:#e8bc73;margin-right:12px}
+#timer{accent-color:#e8bc73}footer{text-align:center;color:#849aae;font-size:11px;margin:20px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#19364a;padding:14px;border:1px solid #61c9f8;border-radius:8px;width:max-content;max-width:90%;pointer-events:none}
+@media(max-width:850px){#deck{grid-template-columns:155px 1fr}aside{grid-column:1/-1}#radio{height:140px}nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){body{padding:8px}.grid,#strip,#stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid button{padding:12px}#deck,#options{grid-template-columns:1fr}.hero{padding:15px}#config{display:grid}.logo{font-size:20px}}
+[hidden]{display:none!important}
+#rotateTip{width:min(90vw,390px);max-height:90vh;overflow:auto;text-align:center;padding:26px 22px;background:#0d1929;color:#edf5ff;border:1px solid #506079;border-radius:18px}
+#rotateTip::backdrop{background:#030912dd}
+#rotateTip svg{position:static;width:78px;height:78px;color:#e8bc73}
+#rotateTip h2{margin:8px 0;font-size:23px}
+#rotateTip p{color:#c6d5e7;font-size:16px;margin:12px 0 22px}
+#rotateTip button{width:100%;margin-top:7px}
+</style>
+<style>
+body.play{overflow:hidden;padding:0;max-width:none}body.play>header,body.play footer{display:none}
+#game{position:fixed;top:0;left:0;right:0;bottom:0;background:#101926;overflow:hidden;isolation:isolate}
+#scene,#scene canvas,#glass{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;touch-action:none}
+#scene{cursor:grab}#scene:active{cursor:grabbing}
+#glass{pointer-events:none;transform-origin:50% 35%}
+#glass button,#glass #map,#glass nav{pointer-events:auto}
+#glass button{cursor:pointer}
+#hud{position:absolute;top:12px;left:1.5%;right:1.5%;display:flex;align-items:start;gap:8px;pointer-events:none}
+#hud>*{pointer-events:auto}
+#hud button,#ident,#decision,#drawer,#toast{background:#07121ff2;border:1px solid #72879d85;box-shadow:0 6px 24px #02081145;border-radius:10px}
+#ident{padding:7px 15px;line-height:1.15;white-space:nowrap}
+#ident strong{font:bold italic 22px Arial;letter-spacing:2px}
+#ident small{display:block;color:white}
+#hud button{padding:10px;color:white;font-size:13px}
+#hud #contact{margin-left:auto;text-align:left;overflow:hidden;max-width:40%;white-space:nowrap;text-overflow:ellipsis}
+#contact b{color:#74d7ff;margin-right:10px}
+#drawer{position:absolute;right:2%;top:80px;width:min(380px,96%);max-height:70%;overflow:auto;z-index:5}
+#radio{height:31vh}#strip{display:grid;grid-template-columns:1fr 1fr}#strip b{font-size:13px}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:5px}#stats div{padding:2px}output{font-size:17px}
+#controls{position:absolute;top:44.6%;left:17%;width:66%;height:6%;margin:0;grid-template-columns:repeat(6,1fr);gap:1.2%}
+#controls button{padding:0;font:700 clamp(8px,.86vw,15px) Arial;border-color:#485568;color:#e5edf5}
+#controls button:before{margin-bottom:4px}
+#glass .screen{position:absolute;top:54%;width:17%;height:21%;padding:0;overflow:hidden;border:1px solid #46566b;background:#020911;border-radius:5px;color:white}
+#pfd{left:21%}#engines{left:41.5%}
+#map{left:62%;min-height:0}#map svg{left:0;top:0}
+#map button{top:0;left:0;right:0;bottom:0;padding:0;background:transparent;border:none;width:100%;height:100%;position:absolute}
+#map.big{width:min(60vw,53vh);height:min(60vw,53vh);left:auto;right:10%;top:16%;box-shadow:0 0 0 5px #273342}
+#decision{position:absolute;bottom:1.4%;left:3%;width:94%;padding:10px 18px;border-top:2px solid #efb24b;max-height:33%;overflow:auto}
+#decision h2{margin:0;color:#ffcb78;font-size:clamp(15px,1.35vw,23px)}
+#phase{margin-left:auto}#desc{margin:3px 0;color:#dfeafa;font-size:clamp(12px,1vw,17px)}
+#timer{display:block;height:4px}#options{grid-template-columns:repeat(3,1fr);margin:7px 0 0;gap:8px}
+#options button{padding:8px 10px;font-size:clamp(12px,1vw,17px);line-height:1.28}
+#options b{font-size:1.12em}#clock{font-size:19px}
+#toast{bottom:auto;top:14%;z-index:6}
+#hint{position:absolute;left:2%;top:13%;font:12px monospace;color:white;text-shadow:0 1px 3px black;pointer-events:none}
+#warning{font-size:12px}#help{color:#adc7de}
+@media(max-aspect-ratio:1/1){
+#hud{flex-wrap:wrap;gap:4px}#hud button{padding:7px}#hud #contact{order:6;max-width:100%;width:100%}#ident{margin-right:auto;padding:5px}#ident strong{font-size:16px}
+#hint{top:18%;font-size:10px}#decision{left:1%;width:98%;padding:7px;max-height:35%}#phase{display:none}
+#options{grid-template-columns:1fr;gap:3px}#options button{padding:6px}
+#glass #controls{width:98%;left:1%;top:36%;height:10%;grid-template-columns:repeat(3,1fr);gap:3px}
+#controls button{font-size:10px}#glass .screen:not(.big){width:31%;height:16%;top:48%}
+#pfd{left:1%}#engines{left:34.5%}#map{left:68%}#drawer{top:100px}
+}
+@media(max-height:600px){#hud{top:3px}#hud button,#ident{padding:5px}#ident strong{font-size:14px}#hint{display:none}#decision{padding:4px 8px;max-height:32%}#desc,#options button{font-size:11px}#options button{padding:4px}#options{margin-top:3px}#controls button:before{height:2px;margin-bottom:1px}}
+#phase{margin-right:12px}
+</style>
+
+<link rel="stylesheet" href="account.css"><header><div><div class="logo">MAY<em>DAY</em></div><small>SIMULADOR DE EMERGENCIAS AÉREAS</small></div><div><b class="gold">✈ SKYLUXE</b><br><small id="rank"></small></div><button id="audio">♫ Audio ON</button></header>
+<dialog id="rotateTip" aria-labelledby="turnTitle" aria-describedby="turnText">
+<svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-45 40 40)"><rect x="26" y="13" width="28" height="54" rx="5"/><path d="M37 60h6"/></g><path d="M42 6Q69 6 73 34m-9-7 9 7 4-11M38 74Q11 74 7 46m9 7-9-7-4 11"/></svg>
+<h2 id="turnTitle">Gira el móvil para jugar</h2>
+<p id="turnText">Para ver mejor la cabina, activa la rotación automática o desactiva el bloqueo de orientación. Al poner el móvil en horizontal, la partida empezará automáticamente.</p>
+<button type="button" class="primary" id="stayVertical">Jugar en vertical</button>
+<button type="button" onclick="$('rotateTip').close()">Cancelar</button>
+</dialog>
+<main id="menu"><a href="index.html" style="display:inline-block;color:#e8bc73;margin-bottom:12px">Volver a SkyLuxe Airway</a> · <a href="juegos.html" style="color:#e8bc73">Ver juegos</a>
+<article class="hero"><small class="gold">SKYLUXE AIRWAY / CENTRO DE SIMULACIÓN</small><h1>MAY<em>DAY</em></h1><h2>Tu vuelo. Tus decisiones.</h2><p>Comandante Gustavo, la seguridad de tus pasajeros está en tus manos. Interpreta los instrumentos, escucha a tu tripulación y toma decisiones bajo presión.</p><b class="green">● SISTEMAS DISPONIBLES</b>　<small>VERSIÓN 2.0 · CABINA 3D</small></article>
+<h3>01 · Selecciona tu aeronave</h3><div class="grid" id="planes"></div>
+<h3>02 · Configura la misión</h3>
+<div id="config" class="row"><label><small>ESCENARIO</small><select id="scenario"><option>🎲 Emergencia sorpresa</option></select></label><label><small>DIFICULTAD</small><select id="difficulty"><option value="0">Aprendiz · sin límite</option><option value="45" selected>Comandante · 45 s</option><option value="25">Experto · 25 s</option></select></label><button class="primary" onclick="start()">INICIAR VUELO →</button></div>
+<article><small>BITÁCORA DEL PILOTO</small><div id="history"></div></article></main>
+<main id="game" hidden>
+<div id="scene"><canvas id="sky"></canvas><canvas id="cockpit"></canvas></div>
+<div id="glass">
+<nav id="controls"></nav>
+<button class="screen" id="pfd" aria-label="Instrumentos de vuelo" onclick="panel()"></button>
+<button class="screen" id="engines" aria-label="Sistemas" onclick="control(1)"></button>
+<section class="screen" id="map"><svg viewBox="0 0 400 400" id="radar"></svg><button aria-label="Ampliar o reducir radar" onclick="zoom=!zoom;$('map').classList.toggle('big',zoom);draw()"></button></section>
+</div>
+<div id="hud"><div id="ident"><strong>MAY<em>DAY</em></strong><small id="flight"></small></div>
+<button id="contact" onclick="panel()"></button><button onclick="center()" title="Centrar cámara">◎</button><button onclick="pause()" id="pause">Ⅱ Pausar</button><button onclick="full()" title="Pantalla completa">⛶</button><button onclick="quit()" title="Salir">✕</button></div>
+<div id="hint">Arrastra para mirar · Pulsa el radar para ampliarlo</div>
+<aside id="drawer" hidden><div class="row"><small>COMUNICACIONES</small><button onclick="panel()">Cerrar</button></div><div id="radio"></div><div id="warning"></div><div id="strip"></div><div id="stats"></div><button onclick="$('audio').click();this.textContent=$('audio').textContent" id="volume"></button></aside>
+<section id="decision"><div class="row"><h2 id="question"></h2><small class="gold" id="phase"></small><time id="clock"></time></div><progress id="timer"></progress><p id="desc"></p><div id="options"></div></section></main>
+<article id="report" hidden></article>
+<footer>MAYDAY · SKYLUXE AIRWAY · SIMULACIÓN FICTICIA<br>Datos, sistemas y procedimientos simplificados. Sin validez para vuelo real.</footer><div id="toast" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const planes=[
+['Cessna 172',3,6500,115,'Inicial'],
+['Diamond DA62',6,11000,170,'Inicial'],
+['Baron G58',5,12000,185,'Intermedia'],
+['Airbus A320neo',180,35000,450,'Intermedia'],
+['Boeing 737-800',174,34000,445,'Avanzada'],
+['Airbus A350',315,38000,485,'Experto']];
+const events=[
+['ANOMALÍA DE MOTOR','El indicador de potencia fluctúa y se perciben vibraciones.','La anomalía persiste. El rendimiento disponible ha disminuido.','Solicitar una evaluación de sistemas y repartir las tareas.','Aumentar la exigencia del motor para recuperar el horario.','La anomalía requiere coordinación y vigilancia.'],
+['EMERGENCIA MÉDICA','Una persona ha perdido el conocimiento durante el vuelo.','La tripulación solicita asistencia sanitaria en tierra con urgencia.','Coordinar la asistencia a bordo y preparar un desvío.','Esperar hasta destino sin pedir información adicional.','La coordinación temprana permite preparar asistencia.'],
+['TORMENTA SEVERA','Aparecen fuertes ecos meteorológicos en la ruta prevista.','La tormenta se desplaza y bloquea una de las rutas.','Consultar el radar y solicitar una ruta alternativa.','Mantener la ruta prevista para evitar retrasos.','Reevaluar la ruta reduce la exposición al mal tiempo.'],
+['FALLO ELÉCTRICO','Varias pantallas se apagan de manera intermitente.','La cabina dispone de información limitada y la incidencia continúa.','Repartir tareas y consultar la lista de emergencia simulada.','Ignorar las pantallas apagadas mientras el avión avance.','La pérdida de información exige revisar los recursos disponibles.'],
+['PÉRDIDA DE COMBUSTIBLE','La autonomía indicada disminuye más rápido de lo previsto.','La autonomía se ha reducido. Hay que reevaluar el destino.','Comprobar la autonomía y estudiar aeropuertos cercanos.','Continuar sin modificar la planificación.','La nueva autonomía cambia las opciones de desvío.'],
+['PÉRDIDA DE COMUNICACIONES','Control aéreo ha dejado de responder a nuestras llamadas.','El enlace principal sigue sin responder. Hay un canal simulado de respaldo.','Coordinar con la tripulación y revisar los medios alternativos.','Dar por hecho que el control conoce nuestras intenciones.','Es importante comprobar los medios de comunicación disponibles.']];
+let selected=3,s,zoom=false,audio=true,ctx,timeout,book=[];
+try{book=JSON.parse(localStorage.getItem('mayday_sla_v1')||'[]')}catch{}
+events.forEach(e=>$('scenario').add(new Option(e[0])));
+function aircraft(i){
+ selected=i;
+ $('planes').innerHTML=planes.map(([name,n,h,v,l],j)=>`<button class="${i===j?'selected':''}" onclick="aircraft(${j})"><small>${i===j?'✓ SELECCIONADO':'✈ '+l.toUpperCase()}</small><strong>${name}</strong>${n} personas · ${v} KTAS</button>`).join('')
+}
+function logbook(){
+ let xp=book.reduce((a,b)=>a+b.score,0);
+ $('rank').textContent=['PILOTO EN PRÁCTICAS','SEGUNDO OFICIAL','PRIMER OFICIAL','COMANDANTE','COMANDANTE SÉNIOR','INSTRUCTOR','PILOTO DE ÉLITE'][Math.min(6,Math.floor(xp/150))];
+ $('history').textContent=book.length?`${book.length} misiones · ${xp} XP · Mejor resultado ${Math.max(...book.map(h=>h.score))}/100`:'Todavía no has realizado ningún vuelo.';
+ book.slice(-4).reverse().forEach(h=>{let d=document.createElement('div');d.textContent=`${h.plane} · ${h.event} · ${h.score}/100`;$('history').append(d)})
+}
+function beep(f=720,d=.14){
+ if(!audio)return;
+ try{ctx=ctx||new AudioContext();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.055;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch{}
+}
+$('audio').onclick=()=>{audio=!audio;$('audio').textContent='♫ Audio '+(audio?'ON':'OFF');if(audio)beep();else window.speechSynthesis?.cancel()};
+function say(who,text,voice=false){
+ $('contact').innerHTML='<b>'+who+'</b>'+text;let r=$('radio');r.insertAdjacentHTML('beforeend',`<p><small>${who}</small>${text}</p>`);r.scrollTop=r.scrollHeight;
+ if(voice&&audio&&window.speechSynthesis){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='es-ES';speechSynthesis.speak(u)}
+}
+function show(id){document.body.classList.toggle('play',id==='game');for(let x of ['menu','game','report'])$(x).hidden=x!==id;$('toast').hidden=true;window.scrollTo(0,0)}
+const portraitPhone=window.matchMedia('(orientation: portrait) and (max-width: 600px), (orientation: portrait) and (max-width: 900px) and (pointer: coarse)');
+const rotateTip=$('rotateTip');
+function start(){
+ if(portraitPhone.matches && typeof rotateTip.showModal==='function'){
+  if(!rotateTip.open)rotateTip.showModal();
+  return;
+ }
+ beginFlight();
+}
+function continueFlight(){
+ if(!rotateTip.open)return;
+ rotateTip.close();
+ beginFlight();
+}
+function onRotation(){
+ if(!portraitPhone.matches)continueFlight();
+}
+if(portraitPhone.addEventListener)portraitPhone.addEventListener('change',onRotation);
+else portraitPhone.addListener(onRotation);
+$('stayVertical').onclick=continueFlight;
+function beginFlight(){
+ let p=planes[selected],e=$('scenario').selectedIndex-1;if(e<0)e=Math.floor(Math.random()*events.length);
+ s={p,e,step:0,health:100,fuel:32,used:new Set(),notes:[],storm:Math.floor(Math.random()*3),paused:false,active:true,limit:+$('difficulty').value,target:-1,elapsed:0,weather:false};
+ s.airports=selected<3?[['LELL','Sabadell',6],['LEGE','Girona',9],['LERS','Reus',13]]:[['LFBO','Toulouse',6],['LFBD','Burdeos',9],['LFMT','Montpellier',13]];
+ $('strip').innerHTML=['SLA 458',selected<3?'LEBL → LEGE':'LEBL → EGLL',p[0],p[1]].map((v,i)=>`<div><small>${['VUELO','RUTA','AERONAVE','PERSONAS A BORDO'][i]}</small><b>${v}</b></div>`).join('');
+ $('controls').innerHTML=['MASTER WARN','SISTEMAS','RADAR METEO','ATC','TRIPULACIÓN','CHECKLIST'].map((v,i)=>`<button class="${i?'':'alert'}" onclick="control(${i})">${v}</button>`).join('');
+ $('radio').innerHTML='';$('pause').textContent='Ⅱ Pausar';zoom=false;show('game');launch();beep(540);
+ say('SKYLUXE OPERACIONES','Vuelo SLA 458. Sistemas conectados. Bienvenido, comandante Gustavo.');
+ say('COPILOTO',events[e][1],true);render()
+}
+function cost(i){return s.airports[i][2]+(i===s.storm?9:0)}
+function control(i){
+ if(!s.active||s.paused)return;
+ beep(440,.08);s.used.add(i);if(i===2)s.weather=!s.weather;
+ $('controls').children[i].className=i===2&&!s.weather?'':'on';
+ let msg=['Alarma reconocida. La incidencia sigue activa.',events[s.e][2]+' Autonomía estimada '+s.fuel.toFixed(1)+' minutos.',s.weather?'Célula activa hacia '+s.airports[s.storm][1]+'. Rodearla añade 9 minutos.':'Radar meteorológico oculto.',s.airports.map((a,j)=>a[0]+' '+cost(j)+' min').join(' · ')+'. Tiempos con meteorología incluida.',s.e===1?'Se solicita asistencia sanitaria al aterrizar.':'Cabina informada. Esperamos instrucciones para preparar el aterrizaje.','1. Reconocer alerta. 2. Revisar sistemas. 3. Consultar meteorología y ATC. 4. Informar a bordo. 5. Evaluar el desvío.'][i];
+ say(['ECAM','SISTEMAS','METEOROLOGÍA','CONTROL / RESPALDO','TRIPULACIÓN','LISTA SIMULADA'][i],msg);
+ $('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>$('toast').hidden=true,3200);draw()
+}
+function draw(){
+ let pts=[[95,148],[210,62],[326,177]],t=pts[s.target]||[150,0],f=s.step===4?.76:s.step===3?.2:Math.min(.1,s.elapsed/1000),x=200+(t[0]-200)*f,y=220+(t[1]-220)*f;
+ let r=$('radar');r.setAttribute('viewBox',zoom?'40 40 320 320':'0 0 400 400');
+ r.innerHTML=`<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#1b414b"/></pattern><radialGradient id="storm"><stop stop-color="#f44"/><stop offset=".45" stop-color="#ffa722"/><stop offset=".85" stop-color="#20b979"/><stop offset="1" stop-color="#20b979" stop-opacity="0"/></radialGradient></defs>
+ <path d="M0 0H400V90Q335 120 310 210T165 310L0 400Z" fill="#102d35" stroke="#28505b"/><rect width="400" height="400" fill="url(#grid)"/>
+ <g stroke="#467280" stroke-dasharray="4 5" fill="none">${[55,110,165].map(a=>`<circle cx="200" cy="220" r="${a}"/>`).join('')}</g>
+ ${s.weather?`<ellipse cx="${100+pts[s.storm][0]/2}" cy="${110+pts[s.storm][1]/2}" rx="45" ry="33" fill="url(#storm)"/>`:''}
+ <path d="M200 400V220L${t.join(' ')}" fill="none" stroke="#d779ff" stroke-width="2" stroke-dasharray="7 5"/>
+ <g font-family="monospace" font-size="13" fill="#8adbff"><text x="12" y="24">NAV · ${zoom?60:80} NM · WX ${s.weather?'ON':'OFF'}</text>
+ ${pts.map(([a,b],i)=>`<g transform="translate(${a} ${b})" color="${i===s.target?'#ffd077':'#8adbff'}"><circle r="7" stroke="currentColor" fill="none"/><text text-anchor="middle" fill="currentColor" y="22">${s.airports[i][0]}</text></g>`).join('')}
+ ${[0,2,4].map(a=>`<text x="${200+150*Math.sin(a+s.elapsed/100)}" y="${220+122*Math.cos(a+s.elapsed/100)}">◇</text>`).join('')}
+ <g transform="translate(${x} ${y})" fill="white"><path transform="rotate(${Math.atan2(t[0]-200,220-t[1])*180/Math.PI})" d="M0 -19L3 -5L16 5V9L3 5L2 13L6 17L0 16L-6 17L-2 13L-3 5L-16 9V5L-3 -5Z"/><text y="34" text-anchor="middle">SLA458</text></g>
+ <text x="12" y="390">${s.target<0?'RUTA ORIGINAL':'DESVÍO → '+s.airports[s.target][0]}</text></g>`;
+}
+function update(){screens();
+ let final=s.step===4;
+ $('stats').innerHTML=['ALTITUD · FT','VELOCIDAD · KTAS','AUTONOMÍA','SEGURIDAD','RUMBO SIMULADO'].map((l,i)=>`<div><small>${l}</small><output>${[final?1800:s.p[2],final?(selected<3?95:145):s.p[3],s.fuel.toFixed(1)+' min',s.health+'%',([305,345,'065'][s.target]||328)+'°'][i]}</output>${i===2||i===3?`<progress max="100" value="${i===2?s.fuel*100/32:s.health}"></progress>`:''}</div>`).join('');
+ $('clock').textContent=s.limit?'00:'+String(s.remaining).padStart(2,'0'):'∞';
+ $('timer').max=s.limit||1;$('timer').value=s.limit?s.remaining:1;
+ $('warning').textContent=s.paused?'Ⅱ SIMULACIÓN EN PAUSA':final?'● APROXIMACIÓN SIMULADA':'⚠ MASTER WARNING / '+events[s.e][0];draw()
+}
+function render(){$('options').parentElement.scrollTop=0;
+ let e=events[s.e];s.remaining=s.limit;
+ $('phase').textContent=`FASE ${s.step+1} / 5 · COMANDANTE AL MANDO`;
+ let opts=[],q='',d='';
+ if(s.step===0){
+ q='⚠ '+e[0];d=e[1]+' Utiliza los interruptores de la cabina antes de decidir.';
+ opts=[[e[3],0,'Has coordinado la respuesta inicial.'],[e[4],25,e[5]],['Esperar unos minutos para ver si desaparece.',15,'La demora ha reducido tu margen de actuación.']];
+ }
+ if(s.step===1){
+ q='¿Cómo gestionas la situación?';d=e[2]+' La compañía pregunta si podemos cumplir el horario.';
+ opts=[['Priorizar la seguridad y coordinar un posible desvío.',0,'Has priorizado la seguridad.'],['Mantener el itinerario por presión comercial.',25,'La presión comercial ha condicionado tu decisión.'],['Preparar el desvío sin informar a nadie.',12,'La coordinación con los demás ha sido insuficiente.']];
+ }
+ if(s.step===2){
+ q='Selecciona un aeropuerto de desvío';d='Consulta ATC y RADAR METEO. Los tiempos de las opciones son estimaciones sin tormentas. El combustible disponible es limitado.';
+ opts=s.airports.map((a,i)=>[`${a[0]} · ${a[1]} — ${a[2]} min`,0,'',i]);
+ }
+ if(s.step===3){
+ q='Nueva complicación';d=s.target===s.storm?'La tormenta afecta a tu ruta. Hay que revisar el margen restante.':'El aeropuerto ofrece una espera de 8 minutos o una llegada prioritaria.';
+ opts=[['Solicitar prioridad y coordinar asistencia en tierra.',0,'Has evitado una espera innecesaria.'],['Aceptar ocho minutos de espera.',12,'La espera consume ocho minutos de autonomía.',-2],['Cambiar al aeropuerto disponible más rápido.',4,'Has revisado los tiempos y actualizado el desvío.',-3]];
+ }
+ if(s.step===4){
+ q='Decisión final de aterrizaje';d='Destino '+s.airports[s.target][1]+'. '+(s.unstable?'El copiloto informa de una aproximación inestable. Una nueva aproximación cuesta 4 minutos.':'La aproximación está estabilizada y la pista está disponible.');
+ opts=[['Completar la aproximación actual.',s.unstable?45:0,s.unstable?'Has aceptado una aproximación inestable.':'Aproximación estabilizada y llegada completada.'],['Realizar una nueva aproximación.',s.unstable?0:8,s.unstable?'Has recuperado una aproximación estable.':'La maniobra adicional ha consumido autonomía.',-4],['Permanecer en espera diez minutos.',22,'Has agotado parte del margen disponible.',-5]];
+ }
+ $('question').textContent=q;$('desc').textContent=d;$('options').innerHTML='';
+ if(s.step!==2)for(let i=opts.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+ opts.forEach((op,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+'ABC'[i]+'</b>'+op[0];b.onclick=()=>choose(op);$('options').append(b)});update()
+}
+function damage(n,t){s.health=Math.max(0,s.health-n);s.notes.push([t,n]);beep(n?200:800)}
+function choose([txt,n,reason,k]){
+ if(!s.active||s.paused)return;
+ if(s.step===0){
+ let missing=[0,1,5].filter(x=>!s.used.has(x));
+ if(missing.length)damage(missing.length*3,'Faltó revisar parte de la cabina inicial.');
+ }
+ if(s.step===1){s.fuel=s.e===4?15:18;say('COPILOTO','Actualización de autonomía. Revisa los aeropuertos y el radar meteorológico.',true)}
+ if(s.step===2){
+ s.target=k;let c=cost(k),best=Math.min(...s.airports.map((a,i)=>cost(i)));
+ n=c===best?0:c>=s.fuel?28:8;
+ reason=`Desvío a ${s.airports[k][1]} en ${c} min. `+(c===best?'Era la opción más rápida.':'La opción más rápida requería '+best+' min.');
+ if(!s.used.has(3)||!s.used.has(2))damage(6,'Faltó consultar ATC o meteorología.');
+ s.fuel-=3;s.travelled=3;say('CONTROL','Desvío registrado hacia '+s.airports[k][0]+'.');
+ }
+ if(s.step===3){
+ if(k===-2)s.fuel-=8;
+ if(k===-3){let costs=s.airports.map((a,i)=>cost(i));let next=costs.indexOf(Math.min(...costs));if(next!==s.target){s.target=next;s.travelled=0}}
+ s.fuel-=cost(s.target)-s.travelled;
+ s.unstable=Math.random()<.45||s.target===s.storm;
+ if(!s.used.has(4))damage(6,'No informaste a la tripulación.');
+ say('COPILOTO',s.unstable?'Atención, aproximación inestable.':'Aproximación estable. Pista a la vista.',true);
+ }
+ if(s.step===4){if(k===-4)s.fuel-=4;if(k===-5)s.fuel-=10}
+ damage(n,reason);say('COMANDANTE',txt);
+ if(s.health<=0||s.fuel<=0){finish(false);return}
+ if(s.step===4){finish(s.health>=50&&!(s.unstable&&k===undefined));return}
+ s.step++;if(s.step===4)approach=elapsed;render()
+}
+setInterval(()=>{
+ if(!s?.active||s.paused)return;
+ s.elapsed++;if(s.step<3)s.fuel-=.015;
+ if(s.fuel<=0){finish(false);return}
+ if(s.limit){s.remaining--;if(s.remaining<=5)beep(990,.1);if(s.remaining<=0){damage(18,'Tiempo de decisión agotado.');s.remaining=s.limit;say('COPILOTO','Comandante, necesitamos una decisión.',true);if(s.health<=0){finish(false);return}}}
+ if(!s.used.has(0)&&s.elapsed%5===0)beep(860,.22);
+ update()
+},1000);
+function pause(){
+ s.paused=!s.paused;$('pause').textContent=s.paused?'▶ Continuar':'Ⅱ Pausar';
+ document.querySelectorAll('#options button').forEach(b=>b.disabled=s.paused);
+ if(s.paused)window.speechSynthesis?.cancel();update()
+}
+function quit(){let stopped=s.paused;if(!stopped)pause();if(confirm('¿Abandonar esta misión y volver al menú?')){s.active=false;show('menu')}else if(!stopped)pause()}
+function finish(ok){
+ s.active=false;window.speechSynthesis?.cancel();
+ if(s.fuel<=0)s.notes.push(['La autonomía se agotó antes de completar la misión.',0]);
+ let score=ok?s.health:Math.min(39,s.health);
+ book.push({score,plane:s.p[0],event:events[s.e][0]});
+ try{localStorage.setItem('mayday_sla_v1',JSON.stringify(book))}catch{}
+ logbook();show('report');beep(ok?850:160,.6);
+ $('report').innerHTML=`<small class="gold">SKYLUXE AIRWAY · INFORME DE INCIDENTE</small><h2>${ok?'✈ Aterrizaje completado':'Misión no superada'}</h2><p>${s.p[0]} · ${events[s.e][0]}</p><h1 class="gold">${score}<small> / 100</small></h1><p>${ok?'Las '+s.p[1]+' personas a bordo han llegado a tierra. Destino '+s.airports[s.target][1]+'.':'La simulación ha terminado sin una llegada segura.'}</p><section>Autonomía restante · ${Math.max(0,s.fuel).toFixed(1)} min<br>Controles consultados · ${s.used.size}/6<br>Experiencia obtenida · +${score} XP</section><h3>Investigación del incidente</h3>${s.notes.map(a=>`<p><b class="gold">${a[1]?'−'+a[1]:'✓'}</b> ${a[0]}</p>`).join('')}<div class="row"><button class="primary" onclick="start()">Nueva misión</button><button onclick="show('menu')">Volver al hangar</button></div>`;
+ window.addPilotSave?.($('report'),'mayday','MAYDAY · '+s.p[0],score,events[s.e][0]+' · '+(ok?'Aterrizaje completado':'Misión no superada')+' · '+s.used.size+'/6 controles');
+}
+document.addEventListener('keydown',e=>{if(!s?.active||s.paused||e.repeat)return;let i='abc'.indexOf(e.key.toLowerCase());if(i>=0)$('options').children[i]?.click()});
+// Coordenadas de cámara: eje Z positivo hacia delante. La cara del panel está en Z=1.
+let eye=[0,0],drag,elapsed=0,previous=0,approach=0;
+function center(){eye=[0,0]}
+function panel(){
+ $('drawer').hidden=!$('drawer').hidden;$('volume').textContent=$('audio').textContent;
+ $('radio').scrollTop=$('radio').scrollHeight
+}
+async function full(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{alert('Pantalla completa no disponible aquí. Prueba F11 en el navegador.')}
+}
+const scene=$('scene'),clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+scene.onpointerdown=e=>{drag=[e.clientX,e.clientY,...eye];scene.setPointerCapture(e.pointerId)};
+scene.onlostpointercapture=()=>drag=null;
+scene.onpointermove=e=>{if(drag)eye=[clamp(drag[2]+(drag[0]-e.clientX)/innerWidth,-.14,.14),clamp(drag[3]+(drag[1]-e.clientY)/innerHeight,-.09,.12)]};
+scene.ondblclick=center;
+const faces=[];
+function face(points,color,k=1){
+ const rgb=[16,8,0].map(n=>Math.min(255,Math.round(((color>>n)&255)*k)));
+ faces.push({points,rgb,z:points.reduce((a,p)=>a+p[2],0)/points.length})
+}
+function box(x,y,z,w,h,d,c,lean=0){
+ const a=[[x,y,z],[x+w,y,z],[x+w+lean,y+h,z],[x+lean,y+h,z]],b=a.map(([u,v])=>[u,v,z+d]);
+ for(let i=0;i<4;i++){let j=(i+1)%4;face([a[i],b[i],b[j],a[j]],c,[1.6,.48,.32,1.18][i])}
+ face(a,c)
+}
+function dial(x,y,z,r,c){
+ let ring=(t,d)=>[x+r*Math.cos(t),y+r*1.65*Math.sin(t),d],p=[];
+ for(let i=0;i<16;i++){
+ let a=i*Math.PI/8,b=a+Math.PI/8;p.push(ring(a,z));
+ face([ring(a,z),ring(b,z),ring(b,z+.044),ring(a,z+.044)],c,.55-.32*Math.sin(a))
+ }
+ face(p,c);box(x-.0009,y-r*1.35,z-.001,.0018,r,.001,0xf2eee6)
+}
+// Montantes del parabrisas, visera, consola y marcos de las pantallas.
+box(-1,-.8,.72,2,.56,.45,0x151f2c);
+box(-.47,-.35,.83,.03,.56,.085,0x192331,.095);
+box(.20,-.35,.89,.029,.55,.09,0x1b2532,-.09);
+box(.46,-.35,.87,.04,.56,.12,0x1a2636,-.066);
+box(-1,.11,1.07,2,.95,.18,0x35465b);
+box(-.66,.08,.95,1.32,.11,.15,0x263346);
+box(-.54,.065,.87,1.08,.018,.2,0x111b28);
+box(-.54,.064,.869,1.08,.002,.001,0xb07c59);
+for(let x of [-.205,0,.205]){
+ box(x-.094,.174,1.015,.188,.243,.04,0x192638);
+ box(x-.088,.184,1.001,.176,.222,.015,0x060b10);
+ for(let a of [-1,1])for(let b of [.182,.411])dial(x+a*.09,b,1.008,.002,0x607284)
+}
+for(let sign of [-1,1]){
+ for(let j=0;j<3;j++){
+ let x=sign*(.332+j*.041);
+ box(x-.019,.18,1,.038,.24,.05,0x202d3f);
+ for(let k=0;k<4;k++){
+ let y=.2+k*.056;
+ if(k%2===0)dial(x,y,.95,.011,0x586579);
+ else box(x-.011,y-.013,.988,.022,.026,.015,j===1?0x97562e:0x101b26)
+ }}
+ for(let j=0;j<4;j++)dial(sign*(.34+.035*j),.122,.905,.011,0x667488)
+ box(sign*.43-.055,.185,.78,.11,.45,.28,0x18202d)
+}
+box(-.32,.432,.99,.64,.27,.12,0x182232);
+for(let i=-6;i<=6;i++)dial(i*.041,.469,.95,.012,0x536375);
+faces.sort((a,b)=>b.z-a.z);
+function build(){
+ const c=$('cockpit'),gl=c.getContext('webgl',{alpha:true,antialias:true});
+ if(!gl){
+ const g=c.getContext('2d');
+ return (x,y)=>{
+ g.clearRect(0,0,c.width,c.height);
+ for(let f of faces){
+ g.beginPath();for(let [u,v,z] of f.points)g.lineTo(c.width*(.5+(u-x)/z),c.height*(.35+(v-y)/z));
+ g.closePath();g.fillStyle=g.strokeStyle='rgb('+f.rgb+')';g.fill();g.stroke()
+ }}
+ }
+ const p=gl.createProgram();
+ function shader(type,src){
+ let a=gl.createShader(type);gl.shaderSource(a,src);gl.compileShader(a);
+ if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));gl.attachShader(p,a)
+ }
+ shader(gl.VERTEX_SHADER,'attribute vec3 pos,col; uniform vec2 eye; varying lowp vec3 tint; void main(){float z=pos.z;gl_Position=vec4(2.0*(pos.x-eye.x),0.3*z-2.0*(pos.y-eye.y),z-0.8,z);tint=col;}');
+ shader(gl.FRAGMENT_SHADER,'precision mediump float; varying lowp vec3 tint; void main(){gl_FragColor=vec4(tint,1.0);}');
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ gl.useProgram(p);gl.enable(gl.DEPTH_TEST);
+ const data=[];
+ for(let f of faces)for(let i=2;i<f.points.length;i++)for(let j of [0,i-1,i])data.push(...f.points[j],...f.rgb.map(v=>v/255));
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ ['pos','col'].forEach((a,i)=>{let l=gl.getAttribLocation(p,a);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,i*12)});
+ let loc=gl.getUniformLocation(p,'eye');
+ return (x,y)=>{gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(loc,x,y);gl.drawArrays(gl.TRIANGLES,0,data.length/6)}
+}
+let painter,lastView='',clouds=[];
+function cloud(dark){
+ const tile=document.createElement('canvas');tile.width=640;tile.height=280;
+ const g=tile.getContext('2d'),im=g.createImageData(640,280),noise=Float32Array.from({length:65536},()=>Math.random());
+ function sample(x,y){
+ let a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;
+ u=u*u*(3-2*u);v=v*v*(3-2*v);
+ let i=(a&255)+256*(b&255);
+ return (noise[i]*(1-u)+noise[(i+1)&65535]*u)*(1-v)+(noise[(i+256)&65535]*(1-u)+noise[(i+257)&65535]*u)*v
+ }
+ const density=new Float32Array(640*280);
+ for(let y=0;y<280;y++)for(let x=0;x<640;x++){
+ let h=0;
+ for(let f=1;f<=64;f*=2)h+=(sample(x*f/92,y*f/74)-.5)/Math.pow(f,.69);
+ density[x+y*640]=h*.85+1-((x-320)/305)**2-((y-162)/107)**2
+ }
+ for(let i=0;i<density.length;i++){
+ let h=density[i],light=clamp(.42+(h-(density[i-8967]||0))*.78+(h-(density[i-1922]||0))*.92-h*.21,0,1);
+ let shade=dark?[28+98*light,37+85*light,57+87*light]:[105+170*light,80+128*light,107+63*light];
+ im.data.set([...shade,255*clamp(h*4,0,1)*clamp(Math.min(i%640,639-i%640,279-Math.floor(i/640))/40,0,1)],4*i)
+ }
+ g.putImageData(im,0,0);return tile
+}
+function outside(t,x,y){
+ let c=$('sky'),g=c.getContext('2d'),storm=s.e===2||s.target===s.storm;
+ g.setTransform(c.width/1600,0,0,c.height/900,0,0);
+ let grad=g.createLinearGradient(0,0,0,440);
+ ['#152243','#605271','#e47566','#ffbd76','#68728b','#192137'].forEach((a,i)=>grad.addColorStop(i/5,a));
+ g.fillStyle=grad;g.fillRect(0,0,1600,900);
+ let sun=g.createRadialGradient(345,225,12,345,225,355);
+ sun.addColorStop(0,'#ffffde');sun.addColorStop(.05,'#fff5b2');sun.addColorStop(.28,'#ffb43999');sun.addColorStop(1,'#ff734900');g.fillStyle=sun;g.fillRect(0,0,900,520);
+ g.save();g.translate(-x*175,-y*110);
+ if(s.step!==4){
+ for(let layer=0;layer<3;layer++){
+ let w=350+layer*175;
+ for(let i=-1;i<Math.ceil(1700/w)+2;i++){
+ let a=i*w-((t*(3+layer*6))%w);
+ g.drawImage(clouds[layer%2],a-130,211+layer*12+16*Math.sin(i*3+layer),w*1.6,w*.46)
+ }}
+ }else{
+ let k=1+Math.min(3,(t-approach)*.15);
+ g.fillStyle='#414239';g.fillRect(-60,267,1800,680);
+ g.fillStyle='#343740';g.beginPath();g.moveTo(800-4*k,268);g.lineTo(800+4*k,268);g.lineTo(1120,610);g.lineTo(480,610);g.fill();
+ for(let i=0;i<42;i++){let h=5+((i+t*1.7)%42)**2*.14;g.fillStyle='#fff5cb';for(let j of [-1,1])g.fillRect(800+j*(4*k+h*.88),268+h,1+h*.018,2);if(i%2)g.fillRect(799,268+h,2,h*.05)}
+ }
+ g.drawImage(clouds[2],920-100*Math.sin(t*.04),storm?-98:-170,1024,430);
+ if(storm){
+ g.strokeStyle='#e2f4ff66';g.lineWidth=1;
+ g.beginPath();for(let i=0;i<175;i++){let a=(i*173+t*263)%1700,b=(i*73+t*680)%550;g.moveTo(a,b);g.lineTo(a+9,b+22)}g.stroke();
+ if(t%7<.2){g.strokeStyle='white';g.lineWidth=3;g.beginPath();g.moveTo(1280,124);for(let i=1;i<15;i++)g.lineTo(1280-i*4+Math.random()*25,124+12*i);g.stroke();g.fillStyle='#c9dfff44';g.fillRect(-100,-100,1900,900)}
+ }
+ g.restore()
+}
+function animate(now,id){
+ if(s!==id)return;
+ previous=previous||now;
+ if(!s?.active){previous=0;return}
+ requestAnimationFrame(n=>animate(n,id));
+ if(now-previous<32)return;
+ if(!s.paused)elapsed+=Math.min(.1,(now-previous)/1000);
+ previous=now;
+ let x=eye[0],y=eye[1]+.002*Math.sin(elapsed*1.4);
+ if(s.e===0||s.e===2)x+=.002*Math.sin(elapsed*28);
+ for(let c of [$('sky'),$('cockpit')]){
+ let w=Math.min(innerWidth*devicePixelRatio,1920),h=Math.round(w*innerHeight/innerWidth);
+ if(c.width!==Math.round(w)||c.height!==h){c.width=Math.round(w);c.height=h;lastView=''}
+ }
+ outside(elapsed,x,y);
+ let key=[x.toFixed(3),y.toFixed(3)].join();
+ if(key!==lastView){painter(x,y);lastView=key;$('glass').style.transform='translate('+(-100*x)+'%,'+(-100*y)+'%)'}
+ $('engines').style.opacity=s.e===3&&elapsed%4<.35?.1:1;
+ $('hint').hidden=elapsed>9
+}
+function launch(){
+ const id=s;
+ center();elapsed=0;previous=0;lastView='';$('map').classList.remove('big');$('drawer').hidden=true;
+ $('flight').textContent='SKYLUXE 458 · '+s.p[0];
+ if(!painter){painter=build();clouds=[cloud(false),cloud(false),cloud(true)]}
+ requestAnimationFrame(n=>animate(n,id))
+}
+function screens(){
+ let final=s.step===4;
+ $('pfd').innerHTML=`<svg viewBox="0 0 220 160" style="top:0;left:0;right:0;bottom:0" font-family="monospace" font-size="12" fill="white">
+ <rect x="45" y="23" width="130" height="57" fill="#148bd3"/><rect x="45" y="80" width="130" height="55" fill="#9b582d"/>
+ <path stroke="white" d="M45 80H175 M90 55H130 M100 67H120 M90 105H130 M100 92H120"/>
+ <path stroke="#ffda59" stroke-width="4" d="M57 80H91V86 M163 80H129V86 M106 80H114"/>
+ <text x="12" y="14" fill="#60ff9e">THR CLB　 ALT　 NAV　 AP1</text>
+ <text x="3" y="84" fill="#ffda59">${final?(selected<3?95:145):s.p[3]}</text><text x="178" y="84" fill="#ffda59">${final?1800:s.p[2]}</text>
+ <text x="73" y="151" fill="#69dfff">HDG ${[305,345,'065'][s.target]||328}°</text></svg>`;
+ $('engines').innerHTML=`<svg viewBox="0 0 220 160" style="top:0;left:0;right:0;bottom:0" text-anchor="middle" font-family="monospace" font-size="13" fill="#6fffb2">
+ <path d="M29 58 A32 32 0 1 1 83 58 M137 58 A32 32 0 1 1 191 58" stroke="#88efba" fill="none" stroke-width="3"/>
+ <text x="56" y="46">${s.e===0?'54.2':'88.3'}</text><text x="164" y="46">${selected===0?'—':'88.1'}</text>
+ <text x="110" y="60">N1</text><text x="110" y="87" fill="white">AUTONOMÍA ${s.fuel.toFixed(1)} MIN</text>
+ <text x="110" y="109">SEGURIDAD ${s.health}%</text><text x="110" y="138" fill="#ffc264" font-size="11">${events[s.e][0]}</text></svg>`
+}
+
+aircraft(3);logbook();
+</script></html>

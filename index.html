@@ -155,7 +155,7 @@ const grid=list=>'<div class="grid">'+list.map(card).join('')+'</div>'
 const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 let saved=[]
 try{saved=JSON.parse(localStorage.skyNews||'[]')}catch{}
-const simulationUrl='/index.html'
+const simulationUrl=document.querySelector('script[src="noticias.js"]')?'./simulador/public_html/index.html':'/index.html'
 function render(){
  const id=location.hash.slice(1), s=stories.find(x=>x[0]===id)
  const section=sections.find(x=>encodeURIComponent(x)===id)

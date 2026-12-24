@@ -1,0 +1,32 @@
+body{background:#050e19}
+.banner{background:linear-gradient(90deg,#061321 0%,#071624 36%,transparent 68%),url(assets/ala.webp) right center/auto 100% no-repeat;background-color:#071624;border-block:1px solid #314154}
+.banner .wrap{padding-block:clamp(35px,4vw,85px)}
+h1{font:800 clamp(2.1rem,3.8vw,4.7rem)/1.08 Arial;letter-spacing:-.04em;margin:0}
+.banner p{font-size:clamp(1.05rem,1.8vw,1.6rem);margin:10px 0 0;color:#e0e8f4}
+#catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:30px}
+.card{background:#061523;border:1px solid #45617c;border-radius:16px;overflow:hidden;text-align:left;transition:.2s}
+.card:hover,.card:focus-visible{border-color:#ffcd75;transform:translateY(-3px);color:white;box-shadow:0 10px 30px #0005}
+.card .heading{display:flex;align-items:center;padding:18px 15px 10px;gap:14px;min-height:108px}
+.heading svg{color:#ffcb72;width:46px;height:46px;flex:none}
+.heading span{border-left:1px solid #617588;padding-left:14px;color:#cad9e8;font-size:.95rem}
+.heading strong{color:white;line-height:1.15;margin-bottom:6px;font-size:clamp(1.2rem,1.72vw,1.75rem)}
+.art{display:block;aspect-ratio:474/145;background:url(assets/panel.webp) center var(--pos)/100% 600%;mask-image:linear-gradient(transparent,black 10%,black 90%,transparent)}
+.open{display:block;color:#ffce7e;font-weight:bold;padding:14px 20px 17px}
+#tool{width:min(94%,690px);max-height:92dvh;background:#0a1828}
+#tool h2{margin:0}.tabs{display:flex;border-bottom:1px solid #46586a;margin:15px 0 22px;gap:6%}
+.tabs button{padding:10px 0}.tabs [aria-pressed=true]{color:#ffcf77;box-shadow:0 2px #ffcf77}
+#fields,#results{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{color:#d5e0ed;font-size:.95rem}
+input,select{font:inherit;display:block;min-width:0;width:100%;padding:10px;margin-top:5px;border:1px solid #455e75;background:#06101e;color:white;border-radius:7px}
+#results{margin:18px 0;padding:16px;border-radius:10px;background:#112940}
+#results>div,#fields>label{min-width:0;overflow-wrap:anywhere}
+#results span{display:block;color:#b9d1e8;font-size:.9rem}
+#results p,#results svg{grid-column:1/-1;margin:0;width:100%;height:auto}
+#reset{color:#ffcd77}dialog small{display:block;border-top:1px solid #304156;margin-top:20px;padding-top:12px;color:#abbaCE}
+#practice button{margin:12px 0}#learn p{color:#dae6f5}#learn b{color:#ffcf77}
+@media(max-width:1050px){#catalog{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){#catalog{grid-template-columns:1fr;gap:16px}.banner{background-size:cover;background-position:60% center;text-shadow:0 2px 6px black}.banner p{max-width:65%}.card .heading{min-height:0}#tool{padding:16px}.tabs{gap:7%}#fields,#results{gap:10px}#results{padding:10px}output{font-size:1.06rem}}
+.browse{margin-top:24px}.searchbar,#groups{display:flex;align-items:center;gap:10px}.searchbar input{max-width:520px;margin:0}#total{margin-left:auto;white-space:nowrap;color:#c2d6e5}#groups{flex-wrap:wrap;margin-top:15px;gap:8px}#groups button{padding:8px 14px;border:1px solid #425972;border-radius:22px;font-size:.92rem}#groups button[aria-pressed=true]{color:#111b26;background:#ffcd75;border-color:#ffcd75}
+.toolBox{position:relative;display:flex;min-width:0}.toolBox .card{width:100%;display:flex;flex-direction:column}.toolBox .heading{flex:1}.toolBox .art{width:100%}.toolBox .star{position:absolute;bottom:6px;right:9px;color:#ffce7e;font-size:1.55rem;width:44px;height:44px;border-radius:50%}.star:hover{background:#374a61}
+.toolBox .graphic{display:block;width:100%;height:auto;aspect-ratio:360/110;background:repeating-linear-gradient(90deg,#9adbff0c 0 1px,transparent 1px 24px),radial-gradient(ellipse at 30% 50%,#25577a,#0b2037 80%);stroke:#7ae1f7;stroke-width:3}.graphic text{fill:white;stroke:none;text-anchor:middle;font:bold 24px Arial}.graphic .caption{fill:#ffce7e;font:bold 13px monospace}
+#fields textarea{font:1rem/1.5 monospace;background:#06101e;color:white;padding:10px;border:1px solid #455e75;width:100%;border-radius:8px;resize:vertical}.wide,.empty{grid-column:1/-1}.wide{margin:0;color:#d1e3f4}#learn a{color:#ffcd75;text-decoration:underline}#tool{overflow:auto}#results>div{overflow-wrap:anywhere}

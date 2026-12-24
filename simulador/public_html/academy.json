@@ -1,0 +1,1573 @@
+{
+  "levels": [
+    "Introducción a la aviación",
+    "Instrumentos de vuelo",
+    "Meteorología",
+    "Navegación aérea",
+    "Planificación de vuelo",
+    "Comunicaciones y procedimientos"
+  ],
+  "lessons": {
+    "l1_1": {
+      "title": "Qué es un avión",
+      "level": 1,
+      "group": "Anatomía y fuerzas",
+      "body": "Imagina que apagas la imagen exterior del simulador. Para reconocer un avión piensa en cómo se sostiene, se mueve y se controla. Un ala fija produce sustentación cuando el aire circula a su alrededor. Un planeador también puede volar sin un motor en marcha.",
+      "example": "Desde la ventanilla ves pasar un planeador. Sigue en el aire aunque carece de motor. Al avanzar, el aire fluye alrededor de sus alas y genera sustentación. En aire quieto va perdiendo altura para mantener su velocidad.",
+      "terms": [
+        [
+          "Aeronave",
+          "Categoría general que incluye aviones y helicópteros"
+        ],
+        [
+          "Avión",
+          "Aeronave de ala fija propulsada por un motor o varios"
+        ],
+        [
+          "Planeador",
+          "Ala fija diseñada para volar sin depender del empuje de un motor"
+        ],
+        [
+          "Helicóptero",
+          "Obtiene la mayor parte de la sustentación mediante rotores"
+        ],
+        [
+          "Perfil alar",
+          "Forma que verías al cortar transversalmente un ala"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 3",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l1_2": {
+      "title": "Partes de una aeronave",
+      "level": 1,
+      "group": "Anatomía y fuerzas",
+      "body": "Recorre una avioneta desde el morro hasta la cola. Las alas transmiten cargas a la estructura central. Las superficies de cola aportan estabilidad y control. Durante el rodaje, el peso descansa en el tren.",
+      "example": "En una foto lateral de un avión de pasajeros, las ventanas recorren el fuselaje. Los motores cuelgan bajo las alas y las ruedas asoman por debajo. Si sigues la fila de ventanas hasta la cola, llegas al empenaje, que ayuda a estabilizar el avión.",
+      "terms": [
+        [
+          "Fuselaje",
+          "Cuerpo principal donde suelen viajar los ocupantes"
+        ],
+        [
+          "Alas",
+          "Superficies principales de sustentación"
+        ],
+        [
+          "Empenaje",
+          "Conjunto de superficies de cola"
+        ],
+        [
+          "Tren de aterrizaje",
+          "Soporte durante el desplazamiento en tierra"
+        ],
+        [
+          "Grupo motopropulsor",
+          "Conjunto encargado de proporcionar empuje"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 3",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l1_3": {
+      "title": "Las cuatro fuerzas",
+      "level": 1,
+      "group": "Anatomía y fuerzas",
+      "body": "En un vuelo recto, horizontal y a velocidad constante, las fuerzas se equilibran. En el modelo sencillo, el empuje compensa la resistencia y la sustentación compensa el peso. Si la fuerza neta cambia, también cambia la velocidad o su dirección.",
+      "example": "Imagina un avión de perfil en vuelo horizontal. El empuje hacia delante es de 800 N y la resistencia hacia atrás también es de 800 N. Las dos fuerzas verticales se compensan. Si el empuje sube a 900 N y las demás fuerzas se mantienen un instante, quedan 100 N hacia delante. El avión empieza a acelerar.",
+      "terms": [
+        [
+          "Peso",
+          "Fuerza gravitatoria dirigida hacia el centro de la Tierra"
+        ],
+        [
+          "Sustentación",
+          "Fuerza aerodinámica perpendicular al flujo relativo"
+        ],
+        [
+          "Empuje",
+          "Fuerza que aporta la propulsión"
+        ],
+        [
+          "Resistencia",
+          "Fuerza aerodinámica paralela al flujo que se opone al avance"
+        ],
+        [
+          "Equilibrio",
+          "Situación en la que la suma de las fuerzas es cero"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 5",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l1_4": {
+      "title": "Ejes del avión",
+      "level": 1,
+      "group": "Movimiento y medidas",
+      "body": "Imagina tres varillas que se cruzan en el centro de gravedad. Una une morro y cola, otra conecta las puntas de las alas y la tercera atraviesa la cabina de arriba abajo. Los giros alrededor de ellas se llaman movimientos angulares.",
+      "example": "Observas un avión desde atrás. El ala derecha baja y la izquierda sube. Imagina una línea que atraviesa el avión desde el morro hasta la cola. Las alas giran alrededor de esa línea, así que estás viendo alabeo.",
+      "terms": [
+        [
+          "Alabeo",
+          "Una semiala asciende y la otra desciende"
+        ],
+        [
+          "Cabeceo",
+          "El morro sube o baja respecto al horizonte"
+        ],
+        [
+          "Guiñada",
+          "El morro gira lateralmente alrededor del eje vertical"
+        ],
+        [
+          "Eje longitudinal",
+          "Línea imaginaria que une morro y cola"
+        ],
+        [
+          "Eje transversal",
+          "Línea imaginaria entre las puntas de las alas"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 5",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l1_5": {
+      "title": "Superficies de control",
+      "level": 1,
+      "group": "Movimiento y medidas",
+      "body": "Los mandos cambian las fuerzas que actúan sobre la estructura. En un avión convencional las superficies principales permiten controlar tres rotaciones. Los dispositivos secundarios modifican el perfil o alivian esfuerzos de mando.",
+      "example": "En una repetición a cámara lenta, el alerón derecho sube y el izquierdo baja. En este ejemplo disminuye la sustentación del ala derecha y aumenta la de la izquierda. Esa diferencia inicia un alabeo hacia la derecha.",
+      "terms": [
+        [
+          "Alerones",
+          "Superficies principales que controlan el alabeo"
+        ],
+        [
+          "Timón de profundidad",
+          "Control principal del cabeceo en una cola convencional"
+        ],
+        [
+          "Timón de dirección",
+          "Superficie vertical móvil que controla la guiñada"
+        ],
+        [
+          "Flaps",
+          "Dispositivos que modifican la curvatura del ala para aumentar la sustentación"
+        ],
+        [
+          "Compensador",
+          "Permite reducir el esfuerzo continuo en el mando"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 6",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l1_6": {
+      "title": "Tipos de aeronaves",
+      "level": 1,
+      "group": "Movimiento y medidas",
+      "body": "Una aeronave se puede clasificar por el número de motores y por cómo genera empuje. Son criterios independientes. El DA62 y el A320 tienen dos motores, aunque transforman la energía de forma distinta.",
+      "example": "Comparas un avión con dos motores de pistón y otro con dos turbohélices. Ambos son bimotores porque cuentan con dos motores. Para distinguir cómo producen potencia necesitas mirar el tipo de motor, además de contar las hélices.",
+      "terms": [
+        [
+          "Monomotor",
+          "Clasificación por tener un único motor"
+        ],
+        [
+          "Bimotor",
+          "Clasificación por tener dos motores"
+        ],
+        [
+          "Motor de pistones",
+          "Utiliza movimiento alternativo en cilindros"
+        ],
+        [
+          "Turbohélice",
+          "Una turbina mueve una hélice exterior"
+        ],
+        [
+          "Turbofán",
+          "Una turbina mueve un ventilador carenado con flujo de derivación"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 7",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l1_7": {
+      "title": "Unidades de medida",
+      "level": 1,
+      "group": "Movimiento y medidas",
+      "body": "Separa siempre distancia, velocidad y tiempo. A 120 nudos de velocidad sobre el suelo recorres 120 millas náuticas en una hora. En media hora son 60. Para la dimensión vertical muchos instrumentos usan pies.",
+      "example": "En la pantalla lees 120 kt de velocidad sobre el suelo y 30 NM hasta el destino. A ese ritmo recorres 120 millas náuticas en 60 minutos, es decir, 2 por minuto. Las 30 millas se cubren en 15 minutos.",
+      "terms": [
+        [
+          "NM",
+          "Unidad de distancia equivalente a 1852 metros"
+        ],
+        [
+          "kt",
+          "Una milla náutica por hora"
+        ],
+        [
+          "ft",
+          "Unidad de longitud equivalente a 0,3048 metros"
+        ],
+        [
+          "ft/min",
+          "Unidad habitual del régimen vertical"
+        ],
+        [
+          "hPa",
+          "Unidad de presión atmosférica"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 16",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l2_1": {
+      "title": "Anemómetro",
+      "level": 2,
+      "group": "Pitot, estática y actitud",
+      "body": "El anemómetro compara la presión total que recoge el tubo Pitot con la presión estática. La diferencia se relaciona con la velocidad respecto al aire. El viento puede cambiar el tiempo de llegada sin mover apenas la aguja.",
+      "example": "En una animación, la presión total pasa de 1004 a 1009 hPa mientras la estática permanece en 1000 hPa. La diferencia aumenta de 4 a 9 hPa. El anemómetro convierte esa diferencia mayor en una indicación de velocidad más alta.",
+      "terms": [
+        [
+          "Pitot",
+          "Entrada que capta presión total"
+        ],
+        [
+          "Toma estática",
+          "Entrada que mide la presión del ambiente"
+        ],
+        [
+          "Anemómetro",
+          "Instrumento que muestra la velocidad indicada"
+        ],
+        [
+          "Presión diferencial",
+          "Resultado de restar la estática a la total"
+        ],
+        [
+          "Arco blanco",
+          "Franja convencional asociada al rango de operación de los flaps"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 8",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l2_2": {
+      "title": "Horizonte artificial",
+      "level": 2,
+      "group": "Pitot, estática y actitud",
+      "body": "La línea del horizonte representa la referencia local. Compara el avión simbólico con esa línea para leer inclinación y cabeceo. Una actitud de morro alto puede coincidir con una pérdida de altura.",
+      "example": "El avión simbólico aparece por encima de la línea del horizonte y la escala de alabeo marca cero. El morro apunta por encima del horizonte y las alas están niveladas. Para saber si además gana altura, observarías cómo cambia la altitud.",
+      "terms": [
+        [
+          "Actitud",
+          "Orientación angular respecto al horizonte local"
+        ],
+        [
+          "Escala de alabeo",
+          "Arco graduado para leer inclinación lateral"
+        ],
+        [
+          "Escala de cabeceo",
+          "Marcas horizontales que indican grados de morro arriba o abajo"
+        ],
+        [
+          "Avión simbólico",
+          "Referencia que representa a la aeronave en el instrumento"
+        ],
+        [
+          "Horizonte artificial",
+          "Instrumento que representa cielo y tierra aunque no haya visibilidad exterior"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 8",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l2_3": {
+      "title": "Altímetro",
+      "level": 2,
+      "group": "Pitot, estática y actitud",
+      "body": "El altímetro barométrico traduce presión estática en una indicación de altitud. El valor depende de la presión seleccionada. A presión exterior constante, aumentar el ajuste hace subir la indicación. El relieve puede cambiar sin que se mueva la aguja.",
+      "example": "En el simulador, el altímetro indica 3500 ft sobre el nivel medio del mar. El terreno justo debajo está a 1200 ft sobre esa misma referencia. La separación vertical aproximada es de 3500 menos 1200, es decir, 2300 ft.",
+      "terms": [
+        [
+          "Ventana barométrica",
+          "Lugar donde se lee el ajuste de presión"
+        ],
+        [
+          "Altitud indicada",
+          "Lectura que presenta el instrumento con el ajuste seleccionado"
+        ],
+        [
+          "Altitud de presión",
+          "Indicación con la referencia estándar de 1013,25 hPa"
+        ],
+        [
+          "Altura AGL",
+          "Separación vertical respecto al terreno inferior"
+        ],
+        [
+          "Altitud MSL",
+          "Distancia vertical expresada respecto al nivel medio del mar"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 8",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l2_4": {
+      "title": "Coordinador de viraje",
+      "level": 2,
+      "group": "Orientación y velocidades",
+      "body": "En el coordinador clásico, la silueta se mueve con el alabeo inicial y después muestra la razón de viraje. La bola responde a las aceleraciones laterales. El instrumento no proporciona una lectura directa de los grados de inclinación.",
+      "example": "En una repetición, el rumbo cambia de 090° a 150° en 20 segundos con la bola centrada. Son 60° en 20 segundos, equivalentes a 3° por segundo. El viraje es coordinado y de razón estándar.",
+      "terms": [
+        [
+          "Bola",
+          "Elemento que se desplaza por aceleración lateral aparente"
+        ],
+        [
+          "Viraje coordinado",
+          "Situación en la que la bola permanece centrada"
+        ],
+        [
+          "Razón de viraje",
+          "Cambio de rumbo por unidad de tiempo"
+        ],
+        [
+          "Viraje estándar",
+          "Ritmo convencional de tres grados por segundo"
+        ],
+        [
+          "Ángulo de alabeo",
+          "Inclinación lateral que se lee en el horizonte artificial"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 8",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l2_5": {
+      "title": "Indicador de rumbo",
+      "level": 2,
+      "group": "Orientación y velocidades",
+      "body": "La escala de rumbo recorre una circunferencia. El norte coincide con 000° o 360°, y al avanzar en sentido horario aparecen este, sur y oeste. La marca superior indica hacia dónde apunta el morro.",
+      "example": "El indicador marca 350° y después 010° al girar a la derecha. Hay 10° hasta el norte y otros 10° hasta el rumbo final. El cambio total es de 20° porque la escala vuelve a empezar al pasar por el norte.",
+      "terms": [
+        [
+          "Norte",
+          "Dirección de referencia 000°"
+        ],
+        [
+          "Este",
+          "Dirección 090°"
+        ],
+        [
+          "Sur",
+          "Dirección 180°"
+        ],
+        [
+          "Oeste",
+          "Dirección 270°"
+        ],
+        [
+          "HDG",
+          "Abreviatura del rumbo de la aeronave"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 8",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l2_6": {
+      "title": "Variómetro",
+      "level": 2,
+      "group": "Orientación y velocidades",
+      "body": "El indicador de velocidad vertical estima la variación de altitud por minuto. En instrumentos clásicos hay un pequeño retraso. El valor puede ser cero tanto a 3000 como a 9000 pies si la altitud permanece constante.",
+      "example": "A las 10:00 el altímetro marca 4000 ft y el variómetro indica un ascenso constante de 500 ft/min. Dos minutos después se han ganado 1000 ft. El altímetro marcará aproximadamente 5000 ft.",
+      "terms": [
+        [
+          "VSI",
+          "Siglas del indicador de velocidad vertical"
+        ],
+        [
+          "Ascenso",
+          "Régimen vertical positivo"
+        ],
+        [
+          "Descenso",
+          "Régimen vertical negativo"
+        ],
+        [
+          "Vuelo nivelado",
+          "Régimen vertical estabilizado en cero"
+        ],
+        [
+          "1500 ft",
+          "Altura que se pierde durante tres minutos a 500 ft/min"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 8",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l2_7": {
+      "title": "IAS, TAS y GS",
+      "level": 2,
+      "group": "Orientación y velocidades",
+      "body": "El avión vuela en una masa de aire que también se mueve. La TAS mide el movimiento relativo a esa masa. La GS combina el desplazamiento del avión y el del aire sobre la Tierra. La IAS procede del sistema de presión.",
+      "example": "En una animación, el avión avanza a 120 kt respecto al aire y recibe 20 kt de viento de cara. Recorre el suelo a 100 kt. Si el viento pasa a soplar desde atrás con la misma intensidad, la velocidad sobre el suelo aumenta a 140 kt.",
+      "terms": [
+        [
+          "IAS",
+          "Velocidad indicada en el anemómetro"
+        ],
+        [
+          "TAS",
+          "Velocidad verdadera respecto a la masa de aire"
+        ],
+        [
+          "GS",
+          "Velocidad respecto a la superficie terrestre"
+        ],
+        [
+          "Viento de cara",
+          "Componente que reduce la GS en un trayecto recto a TAS constante"
+        ],
+        [
+          "Viento de cola",
+          "Componente que aumenta la GS en el mismo supuesto"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 16",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l3_1": {
+      "title": "Presión atmosférica",
+      "level": 3,
+      "group": "Presión y observaciones",
+      "body": "El aire tiene masa. La columna que hay encima de un punto contribuye a la presión que medimos allí. Al subir queda menos aire por encima. La densidad también depende de la temperatura.",
+      "example": "En dos partes del mapa ves isobaras de 1008 y 1012 hPa. En la primera están separadas por 40 km y en la segunda por 80 km. El mismo cambio de presión ocurre en la mitad de distancia en la primera zona, así que allí el gradiente es el doble.",
+      "terms": [
+        [
+          "Barómetro",
+          "Instrumento de medición de la presión"
+        ],
+        [
+          "Isobara",
+          "Línea que une puntos de igual presión"
+        ],
+        [
+          "Gradiente de presión",
+          "Variación de presión por unidad de distancia"
+        ],
+        [
+          "Densidad",
+          "Masa por unidad de volumen"
+        ],
+        [
+          "Atmósfera estándar",
+          "Modelo de referencia con valores convencionales"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 12",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ],
+        [
+          "AEMET · Guía MET · Información meteorológica aeronáutica",
+          "https://www.aemet.es/es/conocermas/aeronautica/detalles/Guia_MET"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l3_2": {
+      "title": "QNH, QFE y QNE",
+      "level": 3,
+      "group": "Presión y observaciones",
+      "body": "Con el QNH local, un altímetro ideal en el aeropuerto marca aproximadamente la elevación del campo. Con QFE marcaría cero en el punto de referencia. QNE se relaciona con la altitud de presión indicada allí al usar el ajuste estándar.",
+      "example": "El aeropuerto virtual está a 600 ft sobre el nivel del mar. En tierra, con el QNH local, el altímetro indica aproximadamente 600 ft. Con el QFE del campo indica cerca de cero. El avión sigue en el mismo sitio y solo cambia la referencia.",
+      "terms": [
+        [
+          "QNH",
+          "Ajuste que aproxima la elevación del campo al estar en tierra"
+        ],
+        [
+          "QFE",
+          "Presión del punto de referencia que permite indicar cero allí"
+        ],
+        [
+          "QNE",
+          "Altitud de presión del campo con ajuste estándar"
+        ],
+        [
+          "1013,25 hPa",
+          "Valor estándar en hectopascales"
+        ],
+        [
+          "29,92 inHg",
+          "Valor estándar aproximado en pulgadas de mercurio"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 8",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ],
+        [
+          "AEMET · Guía MET · Información meteorológica aeronáutica",
+          "https://www.aemet.es/es/conocermas/aeronautica/detalles/Guia_MET"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l3_3": {
+      "title": "Leer un METAR",
+      "level": 3,
+      "group": "Presión y observaciones",
+      "body": "Un METAR es una observación meteorológica de aeródromo. Divide el mensaje en grupos antes de interpretarlo. En esta práctica usamos grupos europeos simplificados. La Z de la hora señala UTC.",
+      "example": "En el fragmento 121250Z 27012KT 9999 SCT025 Q1014, la observación es del día 12 a las 12:50 UTC. El viento viene del oeste a 12 kt, la visibilidad es de al menos 10 km, hay nubes dispersas a 2500 ft sobre el aeródromo y el QNH es de 1014 hPa.",
+      "terms": [
+        [
+          "121250Z",
+          "Día 12 a las 12:50 UTC"
+        ],
+        [
+          "27012KT",
+          "Viento desde 270 grados a 12 nudos"
+        ],
+        [
+          "9999",
+          "Visibilidad predominante de al menos diez kilómetros"
+        ],
+        [
+          "SCT025",
+          "Nubosidad dispersa con base a 2500 ft sobre el aeródromo"
+        ],
+        [
+          "Q1014",
+          "QNH de 1014 hectopascales"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 13",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ],
+        [
+          "AEMET · Guía MET · Información meteorológica aeronáutica",
+          "https://www.aemet.es/es/conocermas/aeronautica/detalles/Guia_MET"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l3_4": {
+      "title": "Interpretar un TAF",
+      "level": 3,
+      "group": "Pronósticos y fenómenos",
+      "body": "El TAF describe las condiciones previstas para un aeródromo durante un intervalo. Separa la hora de emisión del periodo de validez. Los grupos de cambio indican cuándo cabe esperar condiciones distintas.",
+      "example": "Un pronóstico contiene TEMPO 1214/1218 4000 RA. El día 12 entre las 14 y las 18 UTC se prevén periodos temporales de lluvia con 4000 m de visibilidad. El grupo TEMPO indica que esas condiciones pueden aparecer por intervalos dentro de esas cuatro horas.",
+      "terms": [
+        [
+          "TAF",
+          "Pronóstico meteorológico de aeródromo"
+        ],
+        [
+          "METAR",
+          "Informe de condiciones observadas"
+        ],
+        [
+          "TEMPO",
+          "Fluctuaciones temporales dentro del periodo indicado"
+        ],
+        [
+          "FM",
+          "Inicio de nuevas condiciones predominantes desde una hora"
+        ],
+        [
+          "PROB30",
+          "Probabilidad del treinta por ciento para el fenómeno indicado"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 13",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ],
+        [
+          "AEMET · Guía MET · Información meteorológica aeronáutica",
+          "https://www.aemet.es/es/conocermas/aeronautica/detalles/Guia_MET"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l3_5": {
+      "title": "Tipos de nubes",
+      "level": 3,
+      "group": "Pronósticos y fenómenos",
+      "body": "La forma de una nube da pistas sobre el movimiento del aire que la creó. Una capa extensa se distingue del crecimiento vertical de una nube convectiva. Las abreviaturas de cantidad describen otra propiedad, la cobertura.",
+      "example": "En una imagen se ven masas blancas con bases casi planas y bordes redondeados, separadas por cielo azul. La forma sugiere cúmulos. En otra, una capa gris uniforme recuerda a los estratos. La forma permite distinguirlas incluso si ambas fotos muestran mucha nubosidad.",
+      "terms": [
+        [
+          "Cirros",
+          "Nubes altas y fibrosas de cristales de hielo"
+        ],
+        [
+          "Estratos",
+          "Capa baja de aspecto uniforme"
+        ],
+        [
+          "Cúmulos",
+          "Nubes con aspecto de montículos y base más plana"
+        ],
+        [
+          "Cumulonimbo",
+          "Nube de tormenta de gran desarrollo vertical"
+        ],
+        [
+          "OVC",
+          "Código de cobertura completa del cielo"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 12",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ],
+        [
+          "AEMET · Guía MET · Información meteorológica aeronáutica",
+          "https://www.aemet.es/es/conocermas/aeronautica/detalles/Guia_MET"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l3_6": {
+      "title": "Turbulencia y hielo",
+      "level": 3,
+      "group": "Pronósticos y fenómenos",
+      "body": "Las corrientes irregulares producen aceleraciones que pueden sentirse como sacudidas. El hielo depositado sobre un perfil altera su forma y afecta al flujo. La temperatura por sí sola no describe la presencia de agua líquida.",
+      "example": "Una animación muestra aire que cruza una montaña y después forma remolinos a sotavento. El relieve ha perturbado el flujo, un ejemplo de turbulencia mecánica. En otra escena, el Sol calienta el suelo y se forman corrientes ascendentes por convección.",
+      "terms": [
+        [
+          "Turbulencia mecánica",
+          "Irregularidades del aire al pasar sobre obstáculos"
+        ],
+        [
+          "Convección",
+          "Movimiento vertical ligado al calentamiento desigual"
+        ],
+        [
+          "Cizalladura",
+          "Cambio de dirección o velocidad del viento en poca distancia"
+        ],
+        [
+          "Agua subfundida",
+          "Gotas líquidas a temperaturas por debajo de cero Celsius"
+        ],
+        [
+          "Engelamiento",
+          "Acumulación de hielo sobre la aeronave"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 12",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ],
+        [
+          "AEMET · Guía MET · Información meteorológica aeronáutica",
+          "https://www.aemet.es/es/conocermas/aeronautica/detalles/Guia_MET"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l3_7": {
+      "title": "Dirección e intensidad del viento",
+      "level": 3,
+      "group": "Pronósticos y fenómenos",
+      "body": "El viento se identifica por la dirección de la que procede. Para separarlo en componentes considera el ángulo con el eje elegido y utiliza la misma referencia de norte en ambos datos.",
+      "example": "Un avión virtual apunta al norte y el viento llega de 090° a 12 kt. El este queda a su derecha. Como el viento forma un ángulo de 90° con el morro, los 12 kt corresponden a la componente cruzada desde la derecha.",
+      "terms": [
+        [
+          "Viento de 090°",
+          "Aire procedente del este"
+        ],
+        [
+          "Viento de 180°",
+          "Aire procedente del sur"
+        ],
+        [
+          "Componente cruzada",
+          "Parte perpendicular a la trayectoria"
+        ],
+        [
+          "Componente longitudinal",
+          "Parte paralela a la trayectoria"
+        ],
+        [
+          "Racha",
+          "Aumento breve de la intensidad del viento"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 16",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ],
+        [
+          "AEMET · Guía MET · Información meteorológica aeronáutica",
+          "https://www.aemet.es/es/conocermas/aeronautica/detalles/Guia_MET"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l4_1": {
+      "title": "Coordenadas geográficas",
+      "level": 4,
+      "group": "Posición y trayectoria",
+      "body": "Una posición necesita dos ángulos. La latitud indica cuánto te separas del ecuador hacia el norte o sur. La longitud mide el desplazamiento angular hacia el este u oeste de Greenwich. Un grado contiene 60 minutos.",
+      "example": "El punto 41°30′ N, 002°00′ E se sitúa al norte del ecuador y al este de Greenwich. Como 30 minutos de arco equivalen a medio grado, la latitud también puede escribirse como 41,5° N.",
+      "terms": [
+        [
+          "Latitud",
+          "Coordenada que usa norte o sur"
+        ],
+        [
+          "Longitud",
+          "Coordenada que usa este u oeste"
+        ],
+        [
+          "Ecuador",
+          "Paralelo de latitud cero"
+        ],
+        [
+          "Greenwich",
+          "Meridiano de longitud cero"
+        ],
+        [
+          "Minuto de arco",
+          "Una de las sesenta partes de un grado"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 16",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l4_2": {
+      "title": "Rumbo y trayectoria",
+      "level": 4,
+      "group": "Posición y trayectoria",
+      "body": "Imagina que atraviesas un río con corriente. Puedes apuntar hacia una orilla y llegar más abajo. Del mismo modo, el viento desplaza al avión mientras vuela. Distingue la orientación del morro, la ruta prevista y la traza real.",
+      "example": "En la repetición de un vuelo, el morro apunta a 085° y la línea dibujada en el mapa avanza a 090°, con la misma referencia de norte. El rumbo es 085° y la trayectoria es 090°. La diferencia muestra una deriva de 5° a la derecha.",
+      "terms": [
+        [
+          "Rumbo",
+          "Dirección a la que apunta el morro"
+        ],
+        [
+          "Trayectoria sobre el suelo",
+          "Camino real proyectado sobre la Tierra"
+        ],
+        [
+          "Deriva",
+          "Diferencia angular entre rumbo y trayectoria causada por el viento"
+        ],
+        [
+          "Curso deseado",
+          "Dirección planificada del tramo"
+        ],
+        [
+          "Declinación magnética",
+          "Separación angular entre el norte verdadero y el magnético"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 16",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l4_3": {
+      "title": "VFR e IFR",
+      "level": 4,
+      "group": "Posición y trayectoria",
+      "body": "Las reglas de vuelo y las condiciones meteorológicas son dos categorías diferentes. Puedes simular un vuelo IFR bajo un cielo despejado. Para clasificar la escena pregúntate primero qué reglas rigen el vuelo y después qué tiempo hace.",
+      "example": "En un vuelo virtual con cielo despejado, la ficha del vuelo indica IFR. El cielo despejado describe el tiempo, mientras que IFR identifica las reglas del vuelo. Por eso en este caso pueden coincidir condiciones visuales y un vuelo instrumental.",
+      "terms": [
+        [
+          "VFR",
+          "Reglas de vuelo visual"
+        ],
+        [
+          "IFR",
+          "Reglas de vuelo por instrumentos"
+        ],
+        [
+          "VMC",
+          "Condiciones meteorológicas visuales"
+        ],
+        [
+          "IMC",
+          "Condiciones meteorológicas inferiores a las exigidas para VMC"
+        ],
+        [
+          "ATC",
+          "Servicio de control de tránsito aéreo"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 15",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l4_4": {
+      "title": "VOR y DME",
+      "level": 4,
+      "group": "Radioayudas y cartas",
+      "body": "Un radial de VOR parte de la estación. El avión puede estar sobre ese radial y volar en distintos sentidos. El DME mide distancia oblicua, de modo que sobre la estación todavía puede indicar una distancia apreciable.",
+      "example": "En el mapa, el avión está justo al este de una estación VOR. La línea que sale de la estación hacia el avión apunta a 090°. Aunque el avión mire hacia el oeste, su posición sigue estando en el radial 090.",
+      "terms": [
+        [
+          "VOR",
+          "Radioayuda que proporciona referencia angular mediante radiales"
+        ],
+        [
+          "DME",
+          "Equipo que mide distancia oblicua"
+        ],
+        [
+          "Radial 090",
+          "Semirrecta que sale hacia el este de la estación en su referencia"
+        ],
+        [
+          "TO",
+          "Indicación de que el curso seleccionado conduce hacia la estación"
+        ],
+        [
+          "FROM",
+          "Indicación de que el curso seleccionado se aleja de la estación"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Aeronautical Information Manual · 2026 · § 1-1",
+          "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l4_5": {
+      "title": "GPS y RNAV",
+      "level": 4,
+      "group": "Radioayudas y cartas",
+      "body": "RNAV permite seguir trayectorias definidas entre puntos. GPS es una de las fuentes posibles de posición. Un sistema de gestión puede integrar varias fuentes para estimar dónde está el avión.",
+      "example": "El navegador muestra la secuencia A, B y C. Entre A y B aparece una línea activa. A y B son puntos de paso y la línea representa el tramo que los une. Al pasar B, el siguiente tramo del itinerario será B a C.",
+      "terms": [
+        [
+          "GPS",
+          "Sistema estadounidense de navegación por satélite"
+        ],
+        [
+          "GNSS",
+          "Nombre general de los sistemas globales de navegación por satélite"
+        ],
+        [
+          "RNAV",
+          "Navegación de área"
+        ],
+        [
+          "Waypoint",
+          "Punto de referencia definido por coordenadas"
+        ],
+        [
+          "Tramo",
+          "Segmento de ruta entre dos puntos sucesivos"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 16",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l4_6": {
+      "title": "Cartas aeronáuticas",
+      "level": 4,
+      "group": "Radioayudas y cartas",
+      "body": "Empieza por comprobar el título de la carta, la fecha y la escala. Los colores y símbolos adquieren significado a través de su leyenda. Dos mapas del mismo lugar pueden representar distintos usos y niveles de detalle.",
+      "example": "Quieres localizar la calle de rodaje B de un aeropuerto virtual. En la carta de ruta ves el aeropuerto como un símbolo. Al abrir el plano del aeródromo aparecen las pistas y las calles de rodaje con sus letras. El cambio de escala permite ver el detalle que buscabas.",
+      "terms": [
+        [
+          "Leyenda",
+          "Explica los símbolos cartográficos"
+        ],
+        [
+          "Escala",
+          "Relaciona la distancia dibujada con la real"
+        ],
+        [
+          "Fecha de efectividad",
+          "Indica desde cuándo se aplica la edición"
+        ],
+        [
+          "Plano de aeródromo",
+          "Muestra pistas, calles de rodaje y plataformas"
+        ],
+        [
+          "Carta de ruta",
+          "Representa conexiones y referencias para el vuelo en ruta"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 16",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l5_1": {
+      "title": "Preparar una ruta",
+      "level": 5,
+      "group": "Construir un itinerario",
+      "body": "Divide el recorrido en tramos y anota distancia y GS media para cada uno. Una media aritmética de velocidades puede darte un tiempo equivocado. Calcula la duración de cada tramo y suma los tiempos.",
+      "example": "La ruta virtual mide 150 NM y la velocidad media sobre el suelo es de 100 kt. Dividir 150 entre 100 da 1,5 horas, o 1 hora y 30 minutos. Con salida a las 09:20 UTC, la llegada estimada es a las 10:50 UTC.",
+      "terms": [
+        [
+          "Origen",
+          "Aeródromo de salida"
+        ],
+        [
+          "Destino",
+          "Aeródromo previsto de llegada"
+        ],
+        [
+          "Distancia de ruta",
+          "Suma de las longitudes de los tramos"
+        ],
+        [
+          "ETE",
+          "Tiempo estimado en ruta"
+        ],
+        [
+          "ETA",
+          "Hora estimada de llegada"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 16",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l5_2": {
+      "title": "Aeropuerto alternativo",
+      "level": 5,
+      "group": "Construir un itinerario",
+      "body": "Un alternativo representa otra opción si cambia el plan. En una elección de simulador conviene comparar distancia, tiempo, meteorología, características de las pistas y disponibilidad. La opción más cercana puede presentar las mismas dificultades que el destino.",
+      "example": "En un ejercicio, el aeropuerto A queda a 20 NM y el B a 35 NM. Un aviso indica que A estará cerrado a la hora prevista. A queda descartado aunque sea el más cercano. B sigue siendo candidato pendiente de revisar las demás condiciones.",
+      "terms": [
+        [
+          "Alternativo",
+          "Otro aeropuerto previsto para una posible desviación"
+        ],
+        [
+          "TAF",
+          "Pronóstico de las condiciones en el aeródromo"
+        ],
+        [
+          "NOTAM",
+          "Aviso de un cambio operacional relevante"
+        ],
+        [
+          "Distancia al alternativo",
+          "Longitud del recorrido adicional previsto"
+        ],
+        [
+          "Desvío",
+          "Cambio de trayectoria hacia otra opción de llegada"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Aeronautical Information Manual · 2026 · § 5-1",
+          "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l5_3": {
+      "title": "Consumo y combustible",
+      "level": 5,
+      "group": "Construir un itinerario",
+      "body": "Con consumo constante, multiplica las horas de vuelo por el consumo horario de todos los motores. Separa el trayecto de las cantidades añadidas para otros fines. Los litros miden volumen y los kilogramos miden masa.",
+      "example": "Un modelo virtual consume 24 litros por hora durante 1 hora y 30 minutos. En la primera hora consume 24 litros y en la media hora restante otros 12. Los 36 litros resultantes corresponden únicamente al trayecto del ejercicio.",
+      "terms": [
+        [
+          "Consumo horario",
+          "Cantidad utilizada en una hora"
+        ],
+        [
+          "Combustible de trayecto",
+          "Consumo estimado entre salida y llegada en vuelo"
+        ],
+        [
+          "Contingencia",
+          "Margen ligado a variaciones imprevistas del trayecto"
+        ],
+        [
+          "Combustible al alternativo",
+          "Cantidad prevista para el tramo de desvío"
+        ],
+        [
+          "Reserva",
+          "Cantidad adicional mantenida aparte del consumo normal previsto"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 16",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l5_4": {
+      "title": "Perfil de ascenso y descenso",
+      "level": 5,
+      "group": "Rendimiento y avisos",
+      "body": "El tiempo necesario para cambiar de altitud depende de cuántos pies falten y del régimen vertical medio. Para convertir ese tiempo en distancia horizontal necesitas la GS. Una senda de ángulo fijo exige mayor régimen vertical cuando la GS aumenta.",
+      "example": "En la simulación se pasa de 9000 a 3000 ft. Son 6000 ft de diferencia. A 500 ft/min constantes se tarda 12 minutos. Con 120 kt sobre el suelo se recorren 2 NM por minuto, de modo que el descenso ocupa 24 NM en este modelo.",
+      "terms": [
+        [
+          "Diferencia de altitud",
+          "Magnitud vertical que se gana o pierde"
+        ],
+        [
+          "Régimen vertical",
+          "Pies ganados o perdidos por minuto"
+        ],
+        [
+          "GS",
+          "Velocidad utilizada para convertir tiempo en distancia horizontal"
+        ],
+        [
+          "TOD",
+          "Punto previsto de inicio del descenso"
+        ],
+        [
+          "TOC",
+          "Punto previsto donde termina el ascenso"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 11",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l5_5": {
+      "title": "Peso y centrado",
+      "level": 5,
+      "group": "Rendimiento y avisos",
+      "body": "La ubicación de una carga importa además de su peso. Multiplicar cada peso por su distancia con signo a una referencia produce un momento. La suma de momentos dividida por el peso total sitúa el centro de gravedad.",
+      "example": "En una maqueta hay dos masas de 10 kg a 1 y 3 metros de la referencia. Sus momentos son 10 y 30 kg·m. Al dividir el momento total de 40 kg·m entre los 20 kg se obtiene un centro de gravedad a 2 metros de la referencia.",
+      "terms": [
+        [
+          "Datum",
+          "Plano de referencia elegido para las distancias"
+        ],
+        [
+          "Brazo",
+          "Distancia con signo desde la referencia"
+        ],
+        [
+          "Momento",
+          "Producto de peso y brazo"
+        ],
+        [
+          "Centro de gravedad",
+          "Punto donde se considera aplicado el peso total"
+        ],
+        [
+          "Envolvente",
+          "Zona gráfica que representa combinaciones admitidas de peso y centrado"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 10",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l5_6": {
+      "title": "Interpretar NOTAM",
+      "level": 5,
+      "group": "Rendimiento y avisos",
+      "body": "Un aviso puede referirse a una pista, una ayuda o un área. Para entender su alcance identifica el lugar, el intervalo de vigencia y el elemento afectado. Una captura antigua no informa por sí sola del estado actual.",
+      "example": "En un aviso ficticio aparece TWY B CLSD. TWY identifica una calle de rodaje, B indica cuál y CLSD significa cerrada. El aviso afecta a la calle B. Para saber cuándo se aplica hay que leer también su periodo de vigencia.",
+      "terms": [
+        [
+          "RWY",
+          "Pista de vuelo"
+        ],
+        [
+          "TWY",
+          "Calle de rodaje"
+        ],
+        [
+          "CLSD",
+          "Cerrado"
+        ],
+        [
+          "U/S",
+          "Fuera de servicio"
+        ],
+        [
+          "UTC",
+          "Escala de tiempo coordinado usada en los avisos"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Aeronautical Information Manual · 2026 · § 5-1",
+          "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l6_1": {
+      "title": "Alfabeto fonético",
+      "level": 6,
+      "group": "Lenguaje de radio",
+      "body": "Las palabras normalizadas ayudan a distinguir letras que suenan parecidas. Practica por grupos y escucha la palabra completa. En el indicativo virtual SLA reconocerás Sierra, Lima y Alfa.",
+      "example": "El código SLA se lee Sierra, Lima, Alfa. Cada palabra representa una sola letra. Al escuchar la grabación puedes reconstruir el código tomando la inicial de cada palabra.",
+      "terms": [
+        [
+          "Sierra",
+          "Palabra que identifica la letra S"
+        ],
+        [
+          "Lima",
+          "Palabra que identifica la letra L"
+        ],
+        [
+          "Alfa",
+          "Palabra que identifica la letra A"
+        ],
+        [
+          "Juliett",
+          "Palabra que identifica la letra J"
+        ],
+        [
+          "Zulu",
+          "Palabra que identifica la letra Z"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Aeronautical Information Manual · 2026 · § 4-2",
+          "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+        ],
+        [
+          "AESA · Radiotelefonía y comunicaciones · cap. 3 · ed. 02",
+          "https://www.seguridadaerea.gob.es/sites/default/files/for-uas-p01-dt12_ed_02_curso_de_radiofonista_rtf_uas_aesa_cap_3.pdf"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l6_2": {
+      "title": "Fraseología en español e inglés",
+      "level": 6,
+      "group": "Lenguaje de radio",
+      "body": "En la radio virtual conviene distinguir entre recibir un mensaje, aceptar su cumplimiento y solicitar que se repita. Escuchar una palabra familiar no basta para interpretar toda la transmisión.",
+      "example": "En un diálogo grabado se oye SAY AGAIN. El hablante pide que se repita el mensaje. Si hubiera dicho STANDBY, estaría pidiendo esperar. Aunque ambas expresiones interrumpen la conversación, la respuesta esperada es distinta.",
+      "terms": [
+        [
+          "ROGER",
+          "Recibido"
+        ],
+        [
+          "WILCO",
+          "Comprendido y cumpliré"
+        ],
+        [
+          "SAY AGAIN",
+          "Repita"
+        ],
+        [
+          "STANDBY",
+          "Espere"
+        ],
+        [
+          "NEGATIVE",
+          "Negativo"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Aeronautical Information Manual · 2026 · § 4-2",
+          "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+        ],
+        [
+          "AESA · Radiotelefonía y comunicaciones · cap. 3 · ed. 02",
+          "https://www.seguridadaerea.gob.es/sites/default/files/for-uas-p01-dt12_ed_02_curso_de_radiofonista_rtf_uas_aesa_cap_3.pdf"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l6_3": {
+      "title": "Comunicaciones ATC",
+      "level": 6,
+      "group": "Lenguaje de radio",
+      "body": "Una comunicación tiene un emisor, un destinatario y un contenido. El indicativo permite distinguir qué aeronave recibe un mensaje en una frecuencia compartida. La colación permite detectar una cifra mal entendida.",
+      "example": "En una grabación ficticia, la torre dice «Sierra Lima Alfa, pista dos siete». El piloto responde «Pista dos siete, Sierra Lima Alfa». El indicativo identifica al destinatario y la repetición de la pista permite comprobar qué entendió.",
+      "terms": [
+        [
+          "Indicativo",
+          "Identidad usada en la comunicación"
+        ],
+        [
+          "Frecuencia",
+          "Canal de radio utilizado"
+        ],
+        [
+          "Colación",
+          "Repetición de datos recibidos para comprobarlos"
+        ],
+        [
+          "Torre",
+          "Dependencia relacionada con el tránsito del aeródromo"
+        ],
+        [
+          "ATIS",
+          "Difusión automática de información terminal"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Aeronautical Information Manual · 2026 · § 4-2",
+          "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+        ],
+        [
+          "AESA · Radiotelefonía y comunicaciones · cap. 3 · ed. 02",
+          "https://www.seguridadaerea.gob.es/sites/default/files/for-uas-p01-dt12_ed_02_curso_de_radiofonista_rtf_uas_aesa_cap_3.pdf"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l6_4": {
+      "title": "Espacios aéreos",
+      "level": 6,
+      "group": "Espacio y aproximaciones",
+      "body": "El espacio aéreo se representa en tres dimensiones. Para saber si un punto está dentro de un volumen hay que comparar la posición horizontal y los límites verticales. La clasificación y los servicios cambian según el país.",
+      "example": "Una zona del mapa virtual se extiende desde 2500 hasta 4500 ft sobre el nivel del mar. Dos aviones están dentro del contorno dibujado. El de 3000 ft está dentro del volumen y el de 5000 ft pasa por encima de su límite superior.",
+      "terms": [
+        [
+          "Límite lateral",
+          "Contorno horizontal de un sector"
+        ],
+        [
+          "Límite inferior",
+          "Base de un volumen de espacio aéreo"
+        ],
+        [
+          "Límite superior",
+          "Techo de un volumen de espacio aéreo"
+        ],
+        [
+          "Clase de espacio aéreo",
+          "Categoría asociada a reglas y servicios"
+        ],
+        [
+          "Superposición",
+          "Dos zonas coinciden en el mapa aunque puedan ocupar distintas alturas"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Pilot’s Handbook of Aeronautical Knowledge · FAA-H-8083-25C · cap. 15",
+          "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l6_5": {
+      "title": "Aproximaciones ILS y RNAV",
+      "level": 6,
+      "group": "Espacio y aproximaciones",
+      "body": "El ILS utiliza señales de equipos terrestres para ofrecer referencias lateral y vertical. Una aproximación RNAV se basa en una trayectoria definida por puntos y criterios publicados. El tipo de guía vertical disponible depende del procedimiento y del equipo.",
+      "example": "En una captura de un ILS, el indicador lateral está centrado y el vertical está desplazado. El avión coincide con la línea lateral del localizador, pero está separado de la senda vertical. Cada indicador describe una dimensión distinta.",
+      "terms": [
+        [
+          "Localizador",
+          "Componente del ILS que ofrece guía lateral"
+        ],
+        [
+          "Senda de planeo",
+          "Componente del ILS que ofrece guía vertical"
+        ],
+        [
+          "ILS",
+          "Sistema de aterrizaje por instrumentos con señales terrestres"
+        ],
+        [
+          "RNAV",
+          "Navegación de área mediante puntos definidos"
+        ],
+        [
+          "Carta de aproximación",
+          "Documento que representa la trayectoria y condiciones de un procedimiento"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Aeronautical Information Manual · 2026 · § 5-4",
+          "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    },
+    "l6_6": {
+      "title": "Conceptos de emergencia",
+      "level": 6,
+      "group": "Espacio y aproximaciones",
+      "body": "En una emergencia simulada distingue el problema observado de la causa supuesta. Repartir tareas, comunicar la información y revisar decisiones evita perder de vista el conjunto. Una puntuación de juego no valida un procedimiento real.",
+      "example": "Después de una sesión de Mayday, dos jugadores revisan una grabación. Uno había visto un aviso y el otro desconocía su existencia. En el análisis identifican cuándo dejaron de compartir la misma información. Ese momento ayuda a entender la importancia de la comunicación del equipo.",
+      "terms": [
+        [
+          "MAYDAY",
+          "Señal de peligro grave e inminente que requiere ayuda inmediata"
+        ],
+        [
+          "PAN PAN",
+          "Señal de urgencia relativa a la seguridad"
+        ],
+        [
+          "CRM",
+          "Gestión de recursos de la tripulación"
+        ],
+        [
+          "Conciencia situacional",
+          "Comprensión de lo que sucede y de su evolución probable"
+        ],
+        [
+          "Debriefing",
+          "Revisión de la experiencia después de la misión"
+        ]
+      ],
+      "refs": [
+        [
+          "FAA · Aeronautical Information Manual · 2026 · § 6-3",
+          "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+        ]
+      ],
+      "date": "2026-12-13",
+      "image": "",
+      "video": "",
+      "pdf": ""
+    }
+  }
+}

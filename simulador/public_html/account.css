@@ -1,0 +1,24 @@
+.pilotBar,.pilotActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pilotBar{font-size:.92rem;margin-left:auto}
+.pilotBar button,.pilotActions button,#pilotDialog button,.savePilot{font:600 .94rem/1.35 Arial;cursor:pointer;background:#14253b;color:#eff4fc;border:1px solid #485d78;border-radius:8px;padding:10px 14px}
+.pilotBar .join,#pilotDialog .join,.savePilot{background:#ffcb78;border-color:#ffcb78;color:#101827}
+.savePilot{margin:12px 0}
+.pilotBar button:hover,#pilotDialog button:hover,.savePilot:hover{filter:brightness(1.16)}
+#pilotDialog{box-sizing:border-box;width:min(94vw,540px);max-height:90vh;overflow:auto;background:linear-gradient(150deg,#142740,#091220 55%);color:#eaf1fa;border:1px solid #425672;border-radius:18px;padding:25px;font:1rem/1.5 Arial;text-align:left}
+#pilotDialog::backdrop{background:#030b17d9;backdrop-filter:blur(5px)}
+#pilotDialog h2{margin:16px 0;font-size:1.55rem}
+#pilotDialog p,#pilotDialog label{color:#c3d2e6;font-size:1rem;margin:10px 0;display:block}
+#pilotDialog .pilotTop{display:flex;align-items:center;justify-content:space-between;font:bold .85rem Arial;color:#ffcb78;letter-spacing:1.4px}
+#pilotDialog input{display:block;width:100%;margin:5px 0 12px;border-radius:7px;border:1px solid #53637a;background:#061221;color:white;font:inherit;padding:10px}
+#pilotDialog input[type=checkbox]{display:inline;width:auto;margin:0 6px 0 0}
+#pilotDialog form button{width:100%;margin:10px 0}
+#pilotDialog .link{border:0;background:none;color:#ffd189;padding:8px 8px 8px 0}
+#pilotDialog details{border-bottom:1px solid #36506e;padding:12px 0;overflow-wrap:anywhere;white-space:pre-line}
+#pilotDialog summary{cursor:pointer;color:#d4e5fa}
+#pilotError{color:#ffb5a5;margin-top:8px}
+.pilotMetrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.pilotMetrics div{padding:10px;background:#1a3048;border-radius:8px}
+.pilotMetrics b{display:block;color:#ffcb78;font-size:1.4rem}
+#pilotDialog button:disabled,.savePilot:disabled{opacity:.7}
+@media(max-width:1440px){header.wrap #toggle{display:block}header.wrap nav{display:none;position:absolute;z-index:4;top:66px;background:#101b2c;left:0;right:0;padding:16px 6%;flex-direction:column;align-items:start;gap:0}header.wrap nav.open{display:flex}header.wrap nav a,header.wrap nav button{padding:11px 0}header.wrap .live{margin-left:auto}.pilotBar{margin-left:0}}
+@media(max-width:740px){header.wrap{height:auto;flex-wrap:wrap;padding:10px 0;gap:10px;position:relative}header.wrap nav{top:100%}header.wrap .pilotBar{order:5;width:100%;justify-content:center}.pilotBar button{padding:7px 10px}#pilotDialog{padding:16px}}

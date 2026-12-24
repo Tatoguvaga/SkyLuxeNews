@@ -1,0 +1,5 @@
+/private/config.php
+.env
+*.log
+/private/skyluxe-youtube-cache.json
+SkyLuxe-Actualizar.zip
